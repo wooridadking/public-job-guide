@@ -3164,6 +3164,7 @@ const TTS = (function () {
   let activeKey = null;
   let koVoice = null;
   let toastTimer = null;
+  let watchdog = null;
 
   const providers = {};
   const barEl = document.getElementById("ttsBar");
@@ -3521,6 +3522,21 @@ const TTS = (function () {
     });
   }
 
+  function clearWatchdog() {
+    if (watchdog) { clearTimeout(watchdog); watchdog = null; }
+  }
+
+  function armWatchdog(myId) {
+    clearWatchdog();
+    if (!active || paused || myId !== sessionId) return;
+    const est = Math.max(5000, Math.round((queue[idx].length * 260) / SPEEDS[speedIdx]) + 4000);
+    watchdog = setTimeout(function () {
+      watchdog = null;
+      if (myId !== sessionId || !active || paused) return;
+      speakAt(idx + 1);
+    }, est);
+  }
+
   function speakAt(i) {
     if (!active) return;
     if (i >= queue.length) { finish(); return; }
@@ -3536,6 +3552,7 @@ const TTS = (function () {
     if (koVoice) { try { u.voice = koVoice; } catch (e) {} }
     u.onend = function () {
       if (myId !== sessionId || !active) return;
+      clearWatchdog();
       if (paused) { pendingNext = true; return; }
       const myNext = myId + 1;
       pendingNext = false;
@@ -3547,17 +3564,20 @@ const TTS = (function () {
     };
     u.onerror = function (ev) {
       if (myId !== sessionId || !active) return;
+      clearWatchdog();
       const err = ev && ev.error ? ev.error : "";
       if (err === "interrupted" || err === "canceled") return;
       speakAt(idx + 1);
     };
-    try { synth.speak(u); } catch (e) { finish(); }
+    try { synth.speak(u); } catch (e) { finish(); return; }
+    armWatchdog(myId);
   }
 
   function start(text, label, key) {
     if (!hasSpeech) { showToast(UNSUPPORTED_MSG); return; }
     const chunks = splitSentences(text);
     if (!chunks.length) { showToast("읽어 드릴 내용이 없습니다."); return; }
+    clearWatchdog();
     sessionId++;
     try { synth.cancel(); } catch (e) {}
     queue = chunks;
@@ -3579,6 +3599,7 @@ const TTS = (function () {
   function pause() {
     if (!active || paused) return;
     paused = true;
+    clearWatchdog();
     try { synth.pause(); } catch (e) {}
     updateBar();
   }
@@ -3600,6 +3621,7 @@ const TTS = (function () {
     }
     try { synth.resume(); } catch (e) {}
     updateBar();
+    armWatchdog(sessionId);
     setTimeout(function () {
       if (!active || paused) return;
       if (!synth.speaking && !synth.pending) speakAt(idx);
@@ -3607,6 +3629,7 @@ const TTS = (function () {
   }
 
   function restartCurrent() {
+    clearWatchdog();
     sessionId++;
     try { synth.cancel(); } catch (e) {}
     setTimeout(function () {
@@ -3626,6 +3649,7 @@ const TTS = (function () {
   }
 
   function finish() {
+    clearWatchdog();
     active = false;
     paused = false;
     pendingNext = false;
@@ -3802,6 +3826,7 @@ const TTS = (function () {
   }
 
   window.addEventListener("pagehide", function () {
+    clearWatchdog();
     sessionId++;
     try { if (synth) synth.cancel(); } catch (e) {}
   });
