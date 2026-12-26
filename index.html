@@ -73,6 +73,16 @@
 
     --shadow-card: 0 1px 2px rgba(15, 37, 68, 0.05), 0 12px 28px -20px rgba(15, 37, 68, 0.30);
     --shadow-lift: 0 2px 4px rgba(15, 37, 68, 0.07), 0 18px 34px -20px rgba(15, 37, 68, 0.36);
+
+    /* 필터 칩 패널 */
+    --chips-bg: #EAF0F8;
+    --chips-line: rgba(22, 54, 97, 0.16);
+    --chip-bg: #FFFFFF;
+    --chip-line: rgba(22, 54, 97, 0.24);
+    --chip-text: #163661;
+    --chip-num-bg: #E3ECF8;
+    --chip-num-text: #1B4B86;
+    --chip-sel-num-bg: rgba(255, 255, 255, 0.22);
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -112,6 +122,16 @@
 
       --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.32), 0 14px 30px -22px rgba(0, 0, 0, 0.75);
       --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.38), 0 20px 36px -22px rgba(0, 0, 0, 0.85);
+
+      /* 필터 칩 패널 */
+      --chips-bg: #12283F;
+      --chips-line: rgba(160, 195, 235, 0.22);
+      --chip-bg: #17314F;
+      --chip-line: rgba(160, 195, 235, 0.34);
+      --chip-text: #DCEBFA;
+      --chip-num-bg: rgba(140, 190, 240, 0.22);
+      --chip-num-text: #BFE0FF;
+      --chip-sel-num-bg: rgba(11, 27, 49, 0.14);
     }
   }
 
@@ -269,7 +289,7 @@
   .stat.tone-green .stat-num { color: #6EE7B7; }
   .stat.tone-red .stat-num { color: #FF9A8C; }
   .stat.tone-blue .stat-num { color: #8FCBFA; }
-  .stat.tone-green .stat-label .dot { background: #34D399; }
+  .stat.tone-green .stat-label .dot { background: currentColor; color: #34D399; animation: live-pulse 1.8s ease-in-out infinite; }
   .stat.tone-red .stat-label .dot { background: #FF8A7A; }
   .stat.tone-blue .stat-label .dot { background: #7CC0F0; }
   .stat-sub { display: block; margin-top: 3px; font-size: 12px; color: rgba(214, 227, 243, 0.84); line-height: 1.4; }
@@ -472,27 +492,55 @@
   .goto-note a { display: inline-flex; align-items: center; gap: 2px; color: var(--green); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
   .goto-note a .glyph { width: 13px; height: 13px; }
 
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 14px; }
+  .chips {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin: 4px 0 16px;
+    padding: 12px;
+    background: var(--chips-bg);
+    border: 1px solid var(--chips-line);
+    border-radius: 16px;
+  }
   .chip {
     appearance: none;
     -webkit-appearance: none;
-    border: 1px solid var(--line);
+    border: 1px solid var(--chip-line);
     border-radius: 999px;
-    background: var(--card);
-    color: var(--quiet);
+    background: var(--chip-bg);
+    color: var(--chip-text);
     font-size: 13.5px;
-    font-weight: 600;
-    padding: 0 14px;
+    font-weight: 700;
+    padding: 0 12px 0 14px;
     min-height: 44px;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
     white-space: nowrap;
-    transition: transform 120ms ease-out, background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out;
+    box-shadow: 0 1px 2px rgba(15, 37, 68, 0.08);
+    transition: transform 120ms ease-out, background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out, box-shadow 150ms ease-out;
   }
-  .chip .n { font-size: 12px; font-weight: 700; opacity: 0.72; }
-  .chip[aria-pressed="true"] { background: var(--key); color: var(--on-key); border-color: var(--key); }
+  .chip .n {
+    font-size: 12px; font-weight: 800; line-height: 1.3;
+    min-width: 22px; padding: 1px 7px; border-radius: 999px; text-align: center;
+    background: var(--chip-num-bg); color: var(--chip-num-text);
+  }
+  .chip[aria-pressed="true"] {
+    background: var(--key); color: var(--on-key); border-color: var(--key);
+    box-shadow: 0 8px 16px -10px rgba(15, 37, 68, 0.65);
+  }
+  .chip[aria-pressed="true"] .n { background: var(--chip-sel-num-bg); color: var(--on-key); }
   .chip:active { transform: scale(0.97); }
+  /* 접수 중 live 표시 — 점이 부드럽게 깜박이며 바깥 링이 퍼짐 */
+  .chip-live {
+    display: inline-block; width: 7px; height: 7px; border-radius: 50%; flex: none;
+    background: currentColor; color: var(--emerald);
+    animation: live-pulse 1.8s ease-in-out infinite;
+  }
+  .chip[aria-pressed="true"] .chip-live { color: inherit; }
+  @keyframes live-pulse {
+    0% { opacity: 1; box-shadow: 0 0 0 0 currentColor; }
+    70% { opacity: 0.5; box-shadow: 0 0 0 7px transparent; }
+    100% { opacity: 1; box-shadow: 0 0 0 0 transparent; }
+  }
 
   .board-meta {
     display: flex;
@@ -537,6 +585,7 @@
   .badge .dot { width: 6px; height: 6px; }
   .badge-urgent { background: var(--urgent-bg); color: var(--urgent-fg); box-shadow: 0 6px 14px -8px rgba(196, 58, 46, 0.65); }
   .badge-open { background: var(--green-bg); color: var(--green); }
+  .badge-open .dot { animation: live-pulse 1.6s ease-in-out infinite; }
   .badge-upcoming { background: var(--blue-bg); color: var(--blue); }
   .badge-closed { background: var(--gray-bg); color: var(--gray); }
   .orgtype {
@@ -881,7 +930,9 @@
     .select select { padding: 0 30px 0 12px; font-size: 13.5px; max-width: 150px; }
     .controls .select { flex: 1 1 140px; }
     .controls .select select { width: 100%; max-width: none; }
-    .chip { padding: 0 13px; font-size: 13px; }
+    .chips { padding: 10px; gap: 7px; border-radius: 14px; }
+    .chip { padding: 0 11px 0 12px; font-size: 13px; gap: 6px; }
+    .chip .n { min-width: 20px; padding: 1px 6px; }
     .card, .field, .tip, .orgtype-card, .point, .check-wrap { padding: 16px 16px 14px; }
     .faq summary { padding: 14px 16px; font-size: 15px; }
     .faq-body { padding: 0 16px 16px; }
@@ -1012,32 +1063,69 @@
       <div class="select goto">
         <select id="orgGoto" aria-label="기관 채용 페이지 바로가기">
           <option value="">기관 채용 바로가기</option>
-          <optgroup label="통합 포털">
+          <optgroup label="통합 포털 (4)">
             <option value="https://job.seoul.go.kr">서울시 일자리포털</option>
             <option value="https://job.cleaneye.go.kr">클린아이 잡플러스</option>
             <option value="https://job.alio.go.kr">잡알리오</option>
             <option value="https://www.gojobs.go.kr">나라일터</option>
           </optgroup>
-          <optgroup label="지자체(서울시·구청)">
+          <optgroup label="서울시·25개 구청 (26)">
             <option value="https://www.seoul.go.kr/news/news_employ.do">서울시청 채용</option>
+            <option value="https://www.gangnam.go.kr/notice/list.do?gubunfield=05&amp;mid=ID05_040202">강남구청</option>
             <option value="https://www.gangdong.go.kr/web/newportal/notice/02">강동구청</option>
-            <option value="https://www.songpa.go.kr/job/selectBbsNttList.do?bbsNo=94&amp;key=3416">송파구청</option>
-            <option value="https://www.yongsan.go.kr/job/bbs/B0000237/list.do?menuNo=1700014">용산구청</option>
-            <option value="https://www.seocho.go.kr/site/seocho/07/10707140000002020021904.jsp">서초구청</option>
-            <option value="https://www.jungnang.go.kr/portal/bbs/list/B0000118.do?menuNo=200476">중랑구청</option>
+            <option value="https://www.gangbuk.go.kr/portal/bbs/B0000154/list.do?menuNo=200510">강북구청</option>
+            <option value="https://www.gangseo.seoul.kr/gs040302">강서구청</option>
+            <option value="https://www.gwanak.go.kr/site/gwanak/ex/bbsNew/List.do?typeCode=4">관악구청</option>
+            <option value="https://www.gwangjin.go.kr/portal/bbs/B0000004/list.do?menuNo=200193">광진구청</option>
+            <option value="https://www.guro.go.kr/www/selectBbsNttList.do?bbsNo=664&amp;key=1792&amp;">구로구청</option>
+            <option value="https://www.geumcheon.go.kr/portal/empmnInfoNtcnRoomList.do?key=492">금천구청</option>
             <option value="https://www.nowon.kr/www/user/bbs/BD_selectBbsList.do?q_bbsCode=1003&amp;q_estnColumn7=Y">노원구청</option>
+            <option value="https://www.dobong.go.kr/Contents.asp?code=10008778">도봉구청</option>
+            <option value="https://www.ddm.go.kr/www/selectBbsNttList.do?bbsNo=42&amp;key=208">동대문구청</option>
+            <option value="https://www.dongjak.go.kr/portal/bbs/B0001294/list.do?menuNo=201607">동작구청</option>
+            <option value="https://www.mapo.go.kr/site/main/nPortalr/lists">마포구청</option>
+            <option value="https://sdm.go.kr/genre/economic/jobinfo/jobs.do">서대문구청</option>
+            <option value="https://www.seocho.go.kr/site/seocho/07/10707140000002020021904.jsp">서초구청</option>
+            <option value="https://www.sd.go.kr/main/selectBbsNttList.do?bbsNo=185&amp;key=1474&amp;">성동구청</option>
+            <option value="https://www.sb.go.kr/www/selectEminwonList.do?key=6483&amp;searchCnd=employment">성북구청</option>
+            <option value="https://www.songpa.go.kr/job/selectBbsNttList.do?bbsNo=94&amp;key=3416">송파구청</option>
+            <option value="https://www.yangcheon.go.kr/site/yangcheon/ex/seol/seolCollectRecruitList.do">양천구청</option>
+            <option value="https://www.ydp.go.kr/www/selectEminwonList.do?menuFlag=03&amp;key=5286&amp;">영등포구청</option>
+            <option value="https://www.yongsan.go.kr/job/bbs/B0000237/list.do?menuNo=1700014">용산구청</option>
+            <option value="https://www.ep.go.kr/www/selectEminwonList.do?key=748&amp;notAncmtSeCode=02">은평구청</option>
             <option value="https://www.jongno.go.kr/portal/bbs/selectBoardList.do?bbsId=BBSMSTR_000000000026&amp;menuId=400510&amp;menuNo=400510">종로구청</option>
             <option value="https://junggu.seoul.kr/content.do?cmsid=15450">중구청</option>
-            <option value="https://www.sb.go.kr/www/selectEminwonList.do?key=6483&amp;searchCnd=employment">성북구청</option>
-            <option value="https://sdm.go.kr/genre/economic/jobinfo/jobs.do">서대문구청</option>
+            <option value="https://www.jungnang.go.kr/portal/bbs/list/B0000118.do?menuNo=200476">중랑구청</option>
           </optgroup>
-          <optgroup label="공사·공단">
+          <optgroup label="공사·공단 (2)">
             <option value="https://www.sisul.or.kr/open_content/main/introduce/recruit.jsp">서울시설공단</option>
-            <option value="https://www.ijongno.co.kr/www/196">종로구시설관리공단</option>
-            <option value="https://www.igangdong.or.kr/page/cm/cm_0602.asp">강동구도시관리공단</option>
-            <option value="https://www.songpagongdan.or.kr/info/info14.asp">송파구시설관리공단</option>
-            <option value="https://www.e-junggu.or.kr/fmcs/252">중구시설관리공단</option>
             <option value="https://www.ksponco.or.kr/recruit/">한국체육산업개발</option>
+          </optgroup>
+          <optgroup label="자치구 공단 (24)">
+            <option value="https://www.gncity.or.kr/gncity/bbs/BMSR00051/list.do?menuNo=200207">강남구도시관리공단</option>
+            <option value="https://www.igangdong.or.kr/page/cm/cm_0602.asp">강동구도시관리공단</option>
+            <option value="https://www.gbcmc.or.kr/fmcs/138">강북구도시관리공단</option>
+            <option value="https://recruit.incruit.com/gssi/">강서구시설관리공단</option>
+            <option value="https://www.gwanakgongdan.or.kr/www/1400">관악구시설관리공단</option>
+            <option value="https://gwangjin.fairyhr.com/announcement">광진구시설관리공단</option>
+            <option value="https://www.gurosisul.or.kr/bbs/list.asp?board=recruit">구로구시설관리공단</option>
+            <option value="https://gfmc.kr/board/employ">금천구시설관리공단</option>
+            <option value="https://recruit.incruit.com/nowonsc/">노원구서비스공단</option>
+            <option value="https://www.dobongsiseol.or.kr/contents/employment.html">도봉구시설관리공단</option>
+            <option value="https://www.dfmc.kr/course/announce/recruit_li.asp?page=1">동대문구시설관리공단</option>
+            <option value="https://www.idongjak.or.kr/bbs/board.php?bo_table=jobAnnounce1">동작구시설관리공단</option>
+            <option value="https://www.mfmc.or.kr/view/bbs/board.php?tbname=employ">마포구시설관리공단</option>
+            <option value="https://www.sscmc.or.kr/bbs/board.php?bo_table=gosi_gonggo">서대문구도시관리공단</option>
+            <option value="https://www.happysd.or.kr/brd/m_11/list.do">성동구도시관리공단</option>
+            <option value="https://www.gongdan.go.kr/portal/bbs/B0000016/list.do?menuNo=400494">성북구도시관리공단</option>
+            <option value="https://www.songpagongdan.or.kr/info/info14.asp">송파구시설관리공단</option>
+            <option value="https://www.ycs.or.kr/fmcs/106">양천구시설관리공단</option>
+            <option value="https://www.y-sisul.or.kr/ydps/menu/board/information_12_01.mir">영등포구시설관리공단</option>
+            <option value="https://www.yong-san.or.kr/site/main/archive/post/category/%EC%B1%84%EC%9A%A9%EA%B3%B5%EA%B3%A0">용산구시설관리공단</option>
+            <option value="https://www.efmc.or.kr/fmcs/59">은평구시설관리공단</option>
+            <option value="https://www.ijongno.co.kr/www/196">종로구시설관리공단</option>
+            <option value="https://www.e-junggu.or.kr/fmcs/252">중구시설관리공단</option>
+            <option value="https://www.jungnangimc.or.kr/board/05030100">중랑구시설관리공단</option>
           </optgroup>
         </select>
         <svg class="glyph" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
@@ -1050,27 +1138,62 @@
       <a data-goto="https://job.alio.go.kr" href="https://job.alio.go.kr" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
       <a data-goto="https://www.gojobs.go.kr" href="https://www.gojobs.go.kr" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
       <a data-goto="https://www.seoul.go.kr/news/news_employ.do" href="https://www.seoul.go.kr/news/news_employ.do" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.gangnam.go.kr/notice/list.do?gubunfield=05&amp;mid=ID05_040202" href="https://www.gangnam.go.kr/notice/list.do?gubunfield=05&amp;mid=ID05_040202" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
       <a data-goto="https://www.gangdong.go.kr/web/newportal/notice/02" href="https://www.gangdong.go.kr/web/newportal/notice/02" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
-      <a data-goto="https://www.songpa.go.kr/job/selectBbsNttList.do?bbsNo=94&amp;key=3416" href="https://www.songpa.go.kr/job/selectBbsNttList.do?bbsNo=94&amp;key=3416" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
-      <a data-goto="https://www.yongsan.go.kr/job/bbs/B0000237/list.do?menuNo=1700014" href="https://www.yongsan.go.kr/job/bbs/B0000237/list.do?menuNo=1700014" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
-      <a data-goto="https://www.seocho.go.kr/site/seocho/07/10707140000002020021904.jsp" href="https://www.seocho.go.kr/site/seocho/07/10707140000002020021904.jsp" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
-      <a data-goto="https://www.jungnang.go.kr/portal/bbs/list/B0000118.do?menuNo=200476" href="https://www.jungnang.go.kr/portal/bbs/list/B0000118.do?menuNo=200476" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.gangbuk.go.kr/portal/bbs/B0000154/list.do?menuNo=200510" href="https://www.gangbuk.go.kr/portal/bbs/B0000154/list.do?menuNo=200510" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.gangseo.seoul.kr/gs040302" href="https://www.gangseo.seoul.kr/gs040302" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.gwanak.go.kr/site/gwanak/ex/bbsNew/List.do?typeCode=4" href="https://www.gwanak.go.kr/site/gwanak/ex/bbsNew/List.do?typeCode=4" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.gwangjin.go.kr/portal/bbs/B0000004/list.do?menuNo=200193" href="https://www.gwangjin.go.kr/portal/bbs/B0000004/list.do?menuNo=200193" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.guro.go.kr/www/selectBbsNttList.do?bbsNo=664&amp;key=1792&amp;" href="https://www.guro.go.kr/www/selectBbsNttList.do?bbsNo=664&amp;key=1792&amp;" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.geumcheon.go.kr/portal/empmnInfoNtcnRoomList.do?key=492" href="https://www.geumcheon.go.kr/portal/empmnInfoNtcnRoomList.do?key=492" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
       <a data-goto="https://www.nowon.kr/www/user/bbs/BD_selectBbsList.do?q_bbsCode=1003&amp;q_estnColumn7=Y" href="https://www.nowon.kr/www/user/bbs/BD_selectBbsList.do?q_bbsCode=1003&amp;q_estnColumn7=Y" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.dobong.go.kr/Contents.asp?code=10008778" href="https://www.dobong.go.kr/Contents.asp?code=10008778" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.ddm.go.kr/www/selectBbsNttList.do?bbsNo=42&amp;key=208" href="https://www.ddm.go.kr/www/selectBbsNttList.do?bbsNo=42&amp;key=208" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.dongjak.go.kr/portal/bbs/B0001294/list.do?menuNo=201607" href="https://www.dongjak.go.kr/portal/bbs/B0001294/list.do?menuNo=201607" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.mapo.go.kr/site/main/nPortalr/lists" href="https://www.mapo.go.kr/site/main/nPortalr/lists" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://sdm.go.kr/genre/economic/jobinfo/jobs.do" href="https://sdm.go.kr/genre/economic/jobinfo/jobs.do" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.seocho.go.kr/site/seocho/07/10707140000002020021904.jsp" href="https://www.seocho.go.kr/site/seocho/07/10707140000002020021904.jsp" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.sd.go.kr/main/selectBbsNttList.do?bbsNo=185&amp;key=1474&amp;" href="https://www.sd.go.kr/main/selectBbsNttList.do?bbsNo=185&amp;key=1474&amp;" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.sb.go.kr/www/selectEminwonList.do?key=6483&amp;searchCnd=employment" href="https://www.sb.go.kr/www/selectEminwonList.do?key=6483&amp;searchCnd=employment" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.songpa.go.kr/job/selectBbsNttList.do?bbsNo=94&amp;key=3416" href="https://www.songpa.go.kr/job/selectBbsNttList.do?bbsNo=94&amp;key=3416" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.yangcheon.go.kr/site/yangcheon/ex/seol/seolCollectRecruitList.do" href="https://www.yangcheon.go.kr/site/yangcheon/ex/seol/seolCollectRecruitList.do" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.ydp.go.kr/www/selectEminwonList.do?menuFlag=03&amp;key=5286&amp;" href="https://www.ydp.go.kr/www/selectEminwonList.do?menuFlag=03&amp;key=5286&amp;" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.yongsan.go.kr/job/bbs/B0000237/list.do?menuNo=1700014" href="https://www.yongsan.go.kr/job/bbs/B0000237/list.do?menuNo=1700014" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.ep.go.kr/www/selectEminwonList.do?key=748&amp;notAncmtSeCode=02" href="https://www.ep.go.kr/www/selectEminwonList.do?key=748&amp;notAncmtSeCode=02" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
       <a data-goto="https://www.jongno.go.kr/portal/bbs/selectBoardList.do?bbsId=BBSMSTR_000000000026&amp;menuId=400510&amp;menuNo=400510" href="https://www.jongno.go.kr/portal/bbs/selectBoardList.do?bbsId=BBSMSTR_000000000026&amp;menuId=400510&amp;menuNo=400510" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
       <a data-goto="https://junggu.seoul.kr/content.do?cmsid=15450" href="https://junggu.seoul.kr/content.do?cmsid=15450" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
-      <a data-goto="https://www.sb.go.kr/www/selectEminwonList.do?key=6483&amp;searchCnd=employment" href="https://www.sb.go.kr/www/selectEminwonList.do?key=6483&amp;searchCnd=employment" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
-      <a data-goto="https://sdm.go.kr/genre/economic/jobinfo/jobs.do" href="https://sdm.go.kr/genre/economic/jobinfo/jobs.do" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.jungnang.go.kr/portal/bbs/list/B0000118.do?menuNo=200476" href="https://www.jungnang.go.kr/portal/bbs/list/B0000118.do?menuNo=200476" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
       <a data-goto="https://www.sisul.or.kr/open_content/main/introduce/recruit.jsp" href="https://www.sisul.or.kr/open_content/main/introduce/recruit.jsp" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
-      <a data-goto="https://www.ijongno.co.kr/www/196" href="https://www.ijongno.co.kr/www/196" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
-      <a data-goto="https://www.igangdong.or.kr/page/cm/cm_0602.asp" href="https://www.igangdong.or.kr/page/cm/cm_0602.asp" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
-      <a data-goto="https://www.songpagongdan.or.kr/info/info14.asp" href="https://www.songpagongdan.or.kr/info/info14.asp" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
-      <a data-goto="https://www.e-junggu.or.kr/fmcs/252" href="https://www.e-junggu.or.kr/fmcs/252" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
       <a data-goto="https://www.ksponco.or.kr/recruit/" href="https://www.ksponco.or.kr/recruit/" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.gncity.or.kr/gncity/bbs/BMSR00051/list.do?menuNo=200207" href="https://www.gncity.or.kr/gncity/bbs/BMSR00051/list.do?menuNo=200207" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.igangdong.or.kr/page/cm/cm_0602.asp" href="https://www.igangdong.or.kr/page/cm/cm_0602.asp" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.gbcmc.or.kr/fmcs/138" href="https://www.gbcmc.or.kr/fmcs/138" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://recruit.incruit.com/gssi/" href="https://recruit.incruit.com/gssi/" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.gwanakgongdan.or.kr/www/1400" href="https://www.gwanakgongdan.or.kr/www/1400" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://gwangjin.fairyhr.com/announcement" href="https://gwangjin.fairyhr.com/announcement" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.gurosisul.or.kr/bbs/list.asp?board=recruit" href="https://www.gurosisul.or.kr/bbs/list.asp?board=recruit" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://gfmc.kr/board/employ" href="https://gfmc.kr/board/employ" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://recruit.incruit.com/nowonsc/" href="https://recruit.incruit.com/nowonsc/" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.dobongsiseol.or.kr/contents/employment.html" href="https://www.dobongsiseol.or.kr/contents/employment.html" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.dfmc.kr/course/announce/recruit_li.asp?page=1" href="https://www.dfmc.kr/course/announce/recruit_li.asp?page=1" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.idongjak.or.kr/bbs/board.php?bo_table=jobAnnounce1" href="https://www.idongjak.or.kr/bbs/board.php?bo_table=jobAnnounce1" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.mfmc.or.kr/view/bbs/board.php?tbname=employ" href="https://www.mfmc.or.kr/view/bbs/board.php?tbname=employ" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.sscmc.or.kr/bbs/board.php?bo_table=gosi_gonggo" href="https://www.sscmc.or.kr/bbs/board.php?bo_table=gosi_gonggo" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.happysd.or.kr/brd/m_11/list.do" href="https://www.happysd.or.kr/brd/m_11/list.do" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.gongdan.go.kr/portal/bbs/B0000016/list.do?menuNo=400494" href="https://www.gongdan.go.kr/portal/bbs/B0000016/list.do?menuNo=400494" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.songpagongdan.or.kr/info/info14.asp" href="https://www.songpagongdan.or.kr/info/info14.asp" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.ycs.or.kr/fmcs/106" href="https://www.ycs.or.kr/fmcs/106" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.y-sisul.or.kr/ydps/menu/board/information_12_01.mir" href="https://www.y-sisul.or.kr/ydps/menu/board/information_12_01.mir" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.yong-san.or.kr/site/main/archive/post/category/%EC%B1%84%EC%9A%A9%EA%B3%B5%EA%B3%A0" href="https://www.yong-san.or.kr/site/main/archive/post/category/%EC%B1%84%EC%9A%A9%EA%B3%B5%EA%B3%A0" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.efmc.or.kr/fmcs/59" href="https://www.efmc.or.kr/fmcs/59" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.ijongno.co.kr/www/196" href="https://www.ijongno.co.kr/www/196" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.e-junggu.or.kr/fmcs/252" href="https://www.e-junggu.or.kr/fmcs/252" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <a data-goto="https://www.jungnangimc.or.kr/board/05030100" href="https://www.jungnangimc.or.kr/board/05030100" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
     </p>
 
     <div class="chips" role="group" aria-label="직무·상태 필터">
       <button class="chip" data-filter="all" aria-pressed="true">전체 <span class="n" id="cnt-all">11</span></button>
-      <button class="chip" data-filter="open" aria-pressed="false">접수 중 <span class="n" id="cnt-open">4</span></button>
+      <button class="chip" data-filter="open" aria-pressed="false"><i class="chip-live" aria-hidden="true"></i>접수 중 <span class="n" id="cnt-open">4</span></button>
       <button class="chip" data-filter="upcoming" aria-pressed="false">접수 예정 <span class="n" id="cnt-upcoming">7</span></button>
       <button class="chip" data-filter="parking" aria-pressed="false">주차·부정주차 <span class="n" id="cnt-parking">2</span></button>
       <button class="chip" data-filter="illegal" aria-pressed="false">불법주정차 <span class="n" id="cnt-illegal">4</span></button>
@@ -1512,12 +1635,6 @@ const LAST_UPDATED = "2026-12-26";
    - text  : 공지 내용 (**굵게** 로 강조 가능, HTML 태그는 문자 그대로 표시)
    ※ 공개 페이지이므로 개인정보는 절대 넣지 않습니다. ── */
 const NOTICES = [
-  {
-    date: "2026-12-26",
-    badge: "업데이트",
-    tone: "info",
-    text: "채용 보드와 공지는 **매일 10:00 · 17:00** 두 차례 최신 공고로 자동 업데이트됩니다."
-  },
   {
     date: "2026-12-26",
     badge: "마감임박",
