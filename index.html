@@ -216,8 +216,9 @@
   .hero-sub { margin: 8px 0 0; color: rgba(224, 235, 248, 0.84); font-size: clamp(13.5px, 1.5vw, 16px); font-weight: 500; }
   .updated {
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 7px;
+    gap: 2px 7px;
     background: rgba(255, 255, 255, 0.12);
     border: 1px solid rgba(255, 255, 255, 0.24);
     color: rgba(232, 240, 250, 0.88);
@@ -225,10 +226,11 @@
     font-weight: 600;
     padding: 9px 14px;
     border-radius: 999px;
-    white-space: nowrap;
   }
+  .updated > span { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
   .updated strong { color: #FFFFFF; font-weight: 700; }
   .updated .glyph { width: 15px; height: 15px; color: #5EEAD4; }
+  .updated .updated-cycle { padding-left: 8px; border-left: 1px solid rgba(255, 255, 255, 0.26); color: rgba(232, 240, 250, 0.94); }
 
   .stats {
     display: grid;
@@ -335,6 +337,81 @@
     flex: none;
   }
   .lead { margin: 8px 0 16px; color: var(--quiet); font-size: 14.5px; line-height: 1.58; max-width: 760px; }
+
+  /* ---------- 📢 주요 공지 (NOTICES 배열로 렌더링) ---------- */
+  .notices {
+    margin: 0 0 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
+  .notice-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 12px;
+    padding: 11px 18px;
+    background: linear-gradient(135deg, rgba(22, 54, 97, 0.07) 0%, rgba(13, 148, 136, 0.10) 100%);
+    border-bottom: 1px solid var(--line);
+  }
+  .notice-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--navy-text);
+  }
+  .notice-title .glyph { width: 19px; height: 19px; color: var(--emerald); }
+  .notice-cycle {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--quiet);
+    white-space: nowrap;
+  }
+  .notice-cycle .glyph { width: 14px; height: 14px; color: var(--emerald); }
+  .notice-list { list-style: none; margin: 0; padding: 4px 18px 8px; }
+  .notice-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 2px 10px;
+    padding: 9px 0;
+    border-top: 1px solid var(--line);
+    font-size: 13.8px;
+    line-height: 1.55;
+  }
+  .notice-item:first-child { border-top: 0; }
+  .nb {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+    padding: 5px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .nb-urgent { background: var(--urgent-bg); color: var(--urgent-fg); }
+  .nb-upcoming { background: var(--blue-bg); color: var(--blue); }
+  .nb-new { background: var(--green-bg); color: var(--green); }
+  .nb-info { background: var(--cat-bg); color: var(--navy-text); }
+  .notice-text { color: var(--text); font-weight: 500; }
+  .notice-text strong { font-weight: 800; color: var(--navy-text); }
+  .notice-date { padding-top: 2px; font-size: 12px; font-weight: 600; color: var(--faint); white-space: nowrap; }
+  @media (prefers-color-scheme: dark) {
+    .notice-head { background: linear-gradient(135deg, rgba(140, 190, 240, 0.10) 0%, rgba(45, 212, 191, 0.12) 100%); }
+  }
   .block { margin-top: 26px; }
   .block-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 10px; }
   .block-head h3 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
@@ -769,6 +846,10 @@
     .hero-brand { gap: 11px; flex-basis: 100%; }
     .emblem { width: 38px; height: 38px; stroke-width: 2.6; }
     .updated { padding: 7px 12px; font-size: 12.5px; }
+    .notice-head { padding: 10px 14px; }
+    .notice-list { padding: 2px 14px 6px; }
+    .notice-item { grid-template-columns: auto minmax(0, 1fr); gap: 2px 8px; font-size: 13.5px; }
+    .notice-date { display: none; }
     .stats { gap: 8px; margin-top: 18px; }
     .stat { padding: 14px 13px 12px; border-radius: 16px; }
     .stat-label { font-size: 12.5px; gap: 5px; }
@@ -816,6 +897,7 @@
   <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol>
   <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M9.5 7H17v7.5"/></symbol>
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4.5V10h-5.5"/></symbol>
+  <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M4 10v4h3l7 4V6l-7 4H4Z"/><path d="M17.5 9a4 4 0 0 1 0 6"/><path d="M7 14.2l1.2 4"/></symbol>
   <symbol id="i-emblem" viewBox="0 0 48 48"><path d="M24 6L43 18H5L24 6Z"/><path d="M12 22v13M20 22v13M28 22v13M36 22v13"/><path d="M8 35h32"/><path d="M5 41h38" stroke="#34D399"/></symbol>
 </svg>
 
@@ -829,9 +911,9 @@
           <p class="hero-sub">최신 채용 보드 · NCS · 서류 · 면접 실전 안내</p>
         </div>
       </div>
-      <span class="updated" title="공고 정보를 마지막으로 확인한 날짜">
-        <svg class="glyph" aria-hidden="true"><use href="#i-refresh"></use></svg>
-        마지막 업데이트 <strong id="updatedDate">2026-12-26</strong>
+      <span class="updated" title="공고 정보를 마지막으로 확인한 날짜 · 매일 10:00·17:00 두 차례 자동 업데이트">
+        <span><svg class="glyph" aria-hidden="true"><use href="#i-refresh"></use></svg>마지막 업데이트 <strong id="updatedDate">2026-12-26</strong></span>
+        <span class="updated-cycle">매일 10:00 · 17:00 업데이트</span>
       </span>
     </div>
 
@@ -870,6 +952,21 @@
 
   <!-- ================= ① 채용 보드 ================= -->
   <section class="panel" id="panel-board" role="tabpanel" aria-labelledby="tab-board">
+    <!-- 📢 주요 공지 — NOTICES 배열에서 자동 렌더링 -->
+    <section class="notices" id="noticesBox" aria-labelledby="noticeTitle">
+      <div class="notice-head">
+        <h2 class="notice-title" id="noticeTitle">
+          <svg class="glyph" aria-hidden="true"><use href="#i-megaphone"></use></svg>
+          주요 공지
+        </h2>
+        <span class="notice-cycle">
+          <svg class="glyph" aria-hidden="true"><use href="#i-refresh"></use></svg>
+          매일 10:00 · 17:00 업데이트
+        </span>
+      </div>
+      <ul class="notice-list" id="noticeList"></ul>
+    </section>
+
     <div class="sec-head">
       <h2>실시간 채용 보드</h2>
     </div>
@@ -1307,15 +1404,16 @@
 <footer class="foot">
   <div class="wrap">
     <p>공고 정보는 <strong>2026-12-26</strong> 기준 공식 공고문·채용 사이트에서 확인한 내용입니다. 접수 일정·자격·보수는 변경될 수 있으니 지원 전 반드시 <strong>공고 원문</strong>을 확인하세요.</p>
-    <p>채용 보드는 매일 오전 9:45에 새 공고와 마감 상태를 반영해 갱신됩니다. · 개인정보를 받지 않는 공개 페이지입니다.</p>
+    <p>채용 보드와 공지는 매일 10:00 · 17:00 두 차례 새 공고와 마감 상태를 반영해 갱신됩니다. · 개인정보를 받지 않는 공개 페이지입니다.</p>
   </div>
 </footer>
 
 <script>
 /* ============================================================
-   공고 데이터 — 매일 업데이트할 때 아래 두 곳만 수정하세요.
+   공고 데이터 — 매일 10:00·17:00 업데이트할 때 아래 세 곳만 수정하세요.
    1) LAST_UPDATED : 마지막 확인일 (YYYY-MM-DD)
-   2) JOBS         : 공고 배열
+   2) NOTICES      : 주요 공지 배열
+   3) JOBS         : 공고 배열
       - startAt / endAt : 한국 시각 ISO 문자열 ("2027-01-05T09:00:00+09:00")
       - applyText       : 카드에 표시할 접수기간 문구
       - category        : "parking"(주차·부정주차) | "illegal"(불법주정차) | "street"(노점·적치물·무단투기)
@@ -1324,6 +1422,33 @@
       ※ 공개 페이지이므로 개인정보(이름·연락처·응시번호·지원 결과 등)는 절대 넣지 않습니다.
    ============================================================ */
 const LAST_UPDATED = "2026-12-26";
+
+/* ── 주요 공지 (NOTICES) — 매일 10:00·17:00 갱신 때 이 배열만 고치면 됩니다.
+   - date  : 공지 날짜 "YYYY-MM-DD" (카드 오른쪽에 12/26 형식으로 표시·모바일에서는 숨김)
+   - badge : 뱃지 문구 (예: "업데이트" · "마감임박" · "접수예정" · "안내" · "신규")
+   - tone  : "info"(네이비) | "urgent"(코랄·긴급) | "upcoming"(스틸블루) | "new"(에메랄드)
+   - text  : 공지 내용 (**굵게** 로 강조 가능, HTML 태그는 문자 그대로 표시)
+   ※ 공개 페이지이므로 개인정보는 절대 넣지 않습니다. ── */
+const NOTICES = [
+  {
+    date: "2026-12-26",
+    badge: "업데이트",
+    tone: "info",
+    text: "채용 보드와 공지는 **매일 10:00 · 17:00** 두 차례 최신 공고로 자동 업데이트됩니다."
+  },
+  {
+    date: "2026-12-26",
+    badge: "마감임박",
+    tone: "urgent",
+    text: "한국체육산업개발(주) 미사경정공원 주차매표 접수가 **12/27(일) 18:00** 마감됩니다."
+  },
+  {
+    date: "2026-12-26",
+    badge: "접수예정",
+    tone: "upcoming",
+    text: "**12/28(월) 강동구청**, **12/29(화) 용산구청·노원구청** 불법주정차 단속 임기제 접수가 시작됩니다. (방문·등기 시 경력증명서·운전면허 사본 등 미리 준비하세요)"
+  }
+];
 
 const JOBS = [
   {
@@ -1740,6 +1865,26 @@ function matchesFilter(x, q) {
 }
 
 const RANK = { urgent: 0, open: 1, upcoming: 2, closed: 3 };
+const NOTICE_TONES = { info: 1, urgent: 1, upcoming: 1, new: 1 };
+
+function renderNotices() {
+  const listEl = document.getElementById("noticeList");
+  const boxEl = document.getElementById("noticesBox");
+  if (!listEl) return;
+  if (boxEl) boxEl.hidden = !NOTICES.length;
+  listEl.innerHTML = NOTICES.map(function (n) {
+    const tone = NOTICE_TONES[n.tone] ? n.tone : "info";
+    const date = n.date ? String(n.date).slice(5).replace("-", "/") : "";
+    const body = esc(n.text || "").replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    return (
+      '<li class="notice-item">' +
+        '<span class="nb nb-' + tone + '">' + esc(n.badge || "안내") + "</span>" +
+        '<span class="notice-text">' + body + "</span>" +
+        (date ? '<span class="notice-date">' + esc(date) + "</span>" : "") +
+      "</li>"
+    );
+  }).join("");
+}
 
 function renderBoard() {
   const now = Date.now();
@@ -1908,6 +2053,7 @@ document.addEventListener("visibilitychange", function () {
 });
 
 /* ---------- 시작 ---------- */
+renderNotices();
 buildChecklist();
 renderBoard();
 (function initTab() {
