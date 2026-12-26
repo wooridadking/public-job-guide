@@ -9,6 +9,7 @@
 <meta name="description" content="서울·수도권 주차관리, 부정주차, 불법주정차 단속, 노점·적치물 정비, 무단투기 단속 공기업·지자체 최신 채용 보드, 취업 로드맵, 서류·NCS·면접 가이드, 준비물 체크리스트. 매일 업데이트.">
 <meta name="keywords" content="서울 주차관리 채용, 불법주정차 단속 채용, 공기업 취업 가이드, 시설관리공단 채용, 기간제 임기제 단속원, 부정주차, 노점 적치물 정비, 무단투기 단속">
 <meta name="robots" content="index, follow">
+<meta name="google-site-verification" content="wX6SyjcV06kpV0OYVphgndni_jB8U1ANJKFw0hz2VK8">
 <link rel="canonical" href="https://wooridadking.github.io/public-job-guide/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="서울 주차·현장단속 공기업 취업 가이드">
@@ -829,6 +830,14 @@
   .foot p { margin: 0 0 6px; }
   .foot p:last-child { margin-bottom: 0; }
   .foot strong { color: #FFFFFF; font-weight: 600; }
+  .foot-views {
+    display: flex; align-items: center; gap: 7px;
+    margin: 12px 0 0; padding-top: 12px;
+    border-top: 1px solid rgba(220, 231, 245, 0.16);
+    font-variant-numeric: tabular-nums;
+  }
+  .foot-views .glyph { width: 15px; height: 15px; color: #5EEAD4; }
+  .foot-views strong { color: #FFFFFF; font-weight: 700; }
 
   /* ---------- Hover (desktop) ---------- */
   @media (hover: hover) {
@@ -901,6 +910,7 @@
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4.5V10h-5.5"/></symbol>
   <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M4 10v4h3l7 4V6l-7 4H4Z"/><path d="M17.5 9a4 4 0 0 1 0 6"/><path d="M7 14.2l1.2 4"/></symbol>
   <symbol id="i-emblem" viewBox="0 0 48 48"><path d="M24 6L43 18H5L24 6Z"/><path d="M12 22v13M20 22v13M28 22v13M36 22v13"/><path d="M8 35h32"/><path d="M5 41h38" stroke="#34D399"/></symbol>
+  <symbol id="i-views" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
 </svg>
 
 <header class="hero">
@@ -1407,6 +1417,7 @@
   <div class="wrap">
     <p>공고 정보는 <strong>2026-12-26</strong> 기준 공식 공고문·채용 사이트에서 확인한 내용입니다. 접수 일정·자격·보수는 변경될 수 있으니 지원 전 반드시 <strong>공고 원문</strong>을 확인하세요.</p>
     <p>채용 보드와 공지는 매일 10:00 · 17:00 두 차례 새 공고와 마감 상태를 반영해 갱신됩니다. · 개인정보를 받지 않는 공개 페이지입니다.</p>
+    <p class="foot-views" id="visitCount" hidden><svg class="glyph" aria-hidden="true"><use href="#i-views"></use></svg><span>누적 조회수 <strong id="visitNum">0</strong>회</span></p>
   </div>
 </footer>
 
@@ -2053,6 +2064,34 @@ window.addEventListener("storage", function (e) {
 document.addEventListener("visibilitychange", function () {
   if (!document.hidden) syncChecks();
 });
+
+/* ---------- 방문자 누적 조회수 ----------
+   공개 배포 주소(https://wooridadking.github.io/public-job-guide/)에서만 동작합니다.
+   - 탭(세션)당 1회만 +1(hit), 같은 세션에서 다시 열면 현재 값만 읽습니다(get).
+   - 네트워크가 막힌 곳(피클 미니앱 샌드박스·오프라인)에서는 조용히 숨겨 둡니다. ── */
+const VISIT_API = "https://abacus.jasoncameron.dev/";
+const VISIT_NS = "wooridadking-public-job-guide";
+const VISIT_KEY = "pageviews";
+(function initVisitCounter() {
+  const box = document.getElementById("visitCount");
+  const num = document.getElementById("visitNum");
+  if (!box || !num) return;
+  if (location.protocol !== "https:" && location.protocol !== "http:") return;
+  if (location.hostname !== "wooridadking.github.io") return;
+  if (typeof fetch !== "function") return;
+  let counted = false;
+  try { counted = sessionStorage.getItem("pjg_visit_counted") === "1"; } catch (e) {}
+  fetch(VISIT_API + (counted ? "get/" : "hit/") + VISIT_NS + "/" + VISIT_KEY, { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (data) {
+      const v = Number(data && data.value);
+      if (!isFinite(v) || v < 0) return;
+      num.textContent = Math.round(v).toLocaleString("ko-KR");
+      box.hidden = false;
+      try { sessionStorage.setItem("pjg_visit_counted", "1"); } catch (e) {}
+    })
+    .catch(function () {});
+})();
 
 /* ---------- 시작 ---------- */
 renderNotices();
