@@ -426,8 +426,9 @@
   }
 
   /* ---------- Board controls ---------- */
-  .controls { display: flex; gap: 10px; margin: 2px 0 12px; }
-  .search { position: relative; flex: 1 1 auto; min-width: 0; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 2px 0 12px; }
+  .controls .select { flex: 0 1 auto; min-width: 0; }
+  .search { position: relative; flex: 1 1 220px; min-width: 0; }
   .search .glyph { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--faint); pointer-events: none; }
   .search input {
     appearance: none;
@@ -461,6 +462,14 @@
   }
   .select select:focus { border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.20); }
   .select .glyph { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--quiet); pointer-events: none; }
+  .select.goto select { border-color: var(--emerald); font-weight: 700; }
+  .goto-note {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 5px;
+    margin: -2px 2px 12px; font-size: 12.5px; line-height: 1.5; color: var(--quiet);
+  }
+  .goto-note[hidden] { display: none; }
+  .goto-note a { display: inline-flex; align-items: center; gap: 2px; color: var(--green); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .goto-note a .glyph { width: 13px; height: 13px; }
 
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 14px; }
   .chip {
@@ -869,6 +878,8 @@
     .job-title { font-size: 18px; }
     .search input { font-size: 14px; }
     .select select { padding: 0 30px 0 12px; font-size: 13.5px; max-width: 150px; }
+    .controls .select { flex: 1 1 140px; }
+    .controls .select select { width: 100%; max-width: none; }
     .chip { padding: 0 13px; font-size: 13px; }
     .card, .field, .tip, .orgtype-card, .point, .check-wrap { padding: 16px 16px 14px; }
     .faq summary { padding: 14px 16px; font-size: 15px; }
@@ -997,7 +1008,41 @@
         </select>
         <svg class="glyph" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
       </div>
+      <div class="select goto">
+        <select id="orgGoto" aria-label="기관 채용 페이지 바로가기">
+          <option value="">기관 채용 바로가기</option>
+          <optgroup label="통합 포털">
+            <option value="https://job.seoul.go.kr">서울시 일자리포털</option>
+            <option value="https://job.cleaneye.go.kr">클린아이 잡플러스</option>
+            <option value="https://job.alio.go.kr">잡알리오</option>
+            <option value="https://www.gojobs.go.kr">나라일터</option>
+          </optgroup>
+          <optgroup label="지자체(서울시·구청)">
+            <option value="https://www.seoul.go.kr/news/news_employ.do">서울시청 채용</option>
+            <option value="https://www.gangdong.go.kr/web/newportal/notice/02">강동구청</option>
+            <option value="https://www.songpa.go.kr/job/selectBbsNttList.do?bbsNo=94&amp;key=3416">송파구청</option>
+            <option value="https://www.yongsan.go.kr/job/bbs/B0000237/list.do?menuNo=1700014">용산구청</option>
+            <option value="https://www.seocho.go.kr/site/seocho/07/10707140000002020021904.jsp">서초구청</option>
+            <option value="https://www.jungnang.go.kr/portal/bbs/list/B0000118.do?menuNo=200476">중랑구청</option>
+            <option value="https://www.nowon.kr/www/user/bbs/BD_selectBbsList.do?q_bbsCode=1003&amp;q_estnColumn7=Y">노원구청</option>
+            <option value="https://www.jongno.go.kr/portal/bbs/selectBoardList.do?bbsId=BBSMSTR_000000000026&amp;menuId=400510&amp;menuNo=400510">종로구청</option>
+            <option value="https://junggu.seoul.kr/content.do?cmsid=15450">중구청</option>
+            <option value="https://www.sb.go.kr/www/selectEminwonList.do?key=6483&amp;searchCnd=employment">성북구청</option>
+            <option value="https://sdm.go.kr/genre/economic/jobinfo/jobs.do">서대문구청</option>
+          </optgroup>
+          <optgroup label="공사·공단">
+            <option value="https://www.sisul.or.kr/open_content/main/introduce/recruit.jsp">서울시설공단</option>
+            <option value="https://www.ijongno.co.kr/www/196">종로구시설관리공단</option>
+            <option value="https://www.igangdong.or.kr/page/cm/cm_0602.asp">강동구도시관리공단</option>
+            <option value="https://www.songpagongdan.or.kr/info/info14.asp">송파구시설관리공단</option>
+            <option value="https://www.e-junggu.or.kr/fmcs/252">중구시설관리공단</option>
+            <option value="https://www.ksponco.or.kr/recruit/">한국체육산업개발</option>
+          </optgroup>
+        </select>
+        <svg class="glyph" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+      </div>
     </div>
+    <p class="goto-note" id="gotoNote" aria-live="polite" hidden></p>
 
     <div class="chips" role="group" aria-label="직무·상태 필터">
       <button class="chip" data-filter="all" aria-pressed="true">전체 <span class="n" id="cnt-all">11</span></button>
@@ -2064,6 +2109,28 @@ window.addEventListener("storage", function (e) {
 document.addEventListener("visibilitychange", function () {
   if (!document.hidden) syncChecks();
 });
+
+/* ---------- 기관 채용 페이지 바로가기 (선택하면 새 탭으로 열고 기본 라벨로 되돌림) ---------- */
+(function initOrgGoto() {
+  const sel = document.getElementById("orgGoto");
+  const note = document.getElementById("gotoNote");
+  if (!sel) return;
+  let noteTimer = null;
+  sel.addEventListener("change", function () {
+    const url = sel.value;
+    if (!url) return;
+    const opt = sel.options[sel.selectedIndex];
+    const name = opt ? opt.text : "기관";
+    sel.value = "";
+    try { window.open(url, "_blank", "noopener"); } catch (e) {}
+    if (!note) return;
+    note.innerHTML = "<span>‘" + esc(name) + "’ 채용 페이지를 새 창으로 열었습니다. 열리지 않으면 </span>" +
+      '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>';
+    note.hidden = false;
+    if (noteTimer) clearTimeout(noteTimer);
+    noteTimer = setTimeout(function () { note.hidden = true; }, 15000);
+  });
+})();
 
 /* ---------- 방문자 누적 조회수 ----------
    공개 배포 주소(https://wooridadking.github.io/public-job-guide/)에서만 동작합니다.
