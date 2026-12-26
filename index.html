@@ -992,6 +992,129 @@
   .foot-views .glyph { width: 15px; height: 15px; color: #5EEAD4; }
   .foot-views strong { color: #FFFFFF; font-weight: 700; }
 
+  /* ---------- 🔊 음성 읽어주기 (Web Speech API · ko-KR) ---------- */
+  .tts-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 44px;
+    padding: 0 15px;
+    border-radius: 999px;
+    border: 1px solid var(--chip-line);
+    background: var(--chip-bg);
+    color: var(--chip-text);
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0;
+    white-space: nowrap;
+    vertical-align: middle;
+    box-shadow: 0 1px 2px rgba(15, 37, 68, 0.08);
+    transition: transform 120ms ease-out, background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out, box-shadow 150ms ease-out;
+  }
+  .tts-btn .tts-ico { font-size: 14px; line-height: 1; }
+  .tts-btn:active { transform: scale(0.97); }
+  .tts-btn.is-playing {
+    background: var(--key);
+    border-color: var(--key);
+    color: var(--on-key);
+    box-shadow: 0 8px 16px -10px rgba(15, 37, 68, 0.65);
+  }
+  .tts-btn.sm { padding: 0 11px; font-size: 12.5px; gap: 4px; }
+  .tts-summary-btn { flex: none; padding: 0 16px; }
+  .block-head h3 .tts-btn,
+  .block-head.sub h3 .tts-btn {
+    margin-left: 8px;
+    padding: 0 11px;
+    font-size: 12.5px;
+    gap: 4px;
+  }
+  .field h4 .tts-btn { margin-left: auto; padding: 0 11px; font-size: 12.5px; gap: 4px; }
+  .callout h4 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+  .callout h4 .tts-btn { margin-left: auto; padding: 0 11px; font-size: 12.5px; gap: 4px; }
+  .faq summary .tts-faq-btn { flex: none; padding: 0 10px; font-size: 12px; gap: 4px; }
+  .job-head-right { display: flex; align-items: center; gap: 6px; flex: none; }
+
+  /* 하단 고정 미니 오디오 바 */
+  #ttsBar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 80;
+    background: linear-gradient(135deg, #0F2544 0%, #163661 100%);
+    color: #FFFFFF;
+    border-top: 2px solid #14B8A6;
+    box-shadow: 0 -12px 30px -14px rgba(15, 37, 68, 0.65);
+    padding: 10px 0 calc(10px + env(safe-area-inset-bottom));
+  }
+  .tts-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .tts-now { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1 1 100%; }
+  .tts-now-badge { flex: none; font-size: 15px; line-height: 1; }
+  .tts-now-label {
+    flex: none; padding: 3px 8px; border-radius: 999px;
+    background: rgba(94, 234, 212, 0.16); color: #5EEAD4;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.02em; line-height: 1.3;
+  }
+  .tts-now-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; font-weight: 700; line-height: 1.35; }
+  .tts-ctrls { display: flex; align-items: center; gap: 8px; flex: 1 1 100%; }
+  .tts-ctl {
+    appearance: none;
+    -webkit-appearance: none;
+    min-height: 46px;
+    min-width: 46px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.36);
+    background: rgba(255, 255, 255, 0.10);
+    color: #FFFFFF;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+    transition: transform 120ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out;
+  }
+  .tts-ctl:active { transform: scale(0.96); }
+  .tts-ctl-pause { flex: 1 1 auto; background: #14B8A6; border-color: #14B8A6; color: #04211D; }
+  .tts-ctl-pause.is-paused { background: #FFFFFF; border-color: #FFFFFF; color: #0F2544; }
+  .tts-ctl-stop { flex: none; }
+  .tts-ctl-speed { flex: none; min-width: 58px; font-variant-numeric: tabular-nums; }
+  body.tts-open .foot { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
+  #ttsToast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    z-index: 95;
+    width: min(92vw, 430px);
+    padding: 13px 16px;
+    border-radius: 16px;
+    border: 1px solid rgba(94, 234, 212, 0.45);
+    background: #0F2544;
+    color: #FFFFFF;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+    box-shadow: 0 16px 36px -16px rgba(0, 0, 0, 0.6);
+  }
+  #ttsToast.is-above-bar { bottom: calc(122px + env(safe-area-inset-bottom)); }
+  @media (min-width: 640px) {
+    .tts-now { flex: 1 1 auto; }
+    .tts-ctrls { flex: 0 0 auto; }
+  }
+  @media (max-width: 440px) {
+    .tts-ctl { padding: 0 11px; font-size: 13px; }
+    .tts-ctl-pause { padding: 0 12px; }
+  }
+
   /* ---------- Hover (desktop) ---------- */
   @media (hover: hover) {
     .chip:hover:not([aria-pressed="true"]) { background: var(--fill); color: var(--text); border-color: var(--line-strong); }
@@ -1004,6 +1127,9 @@
     .org-links > summary:hover { filter: brightness(1.03); }
     .portal:hover { border-color: var(--emerald); box-shadow: var(--shadow-lift); }
     .portal:hover .portal-name { text-decoration: underline; text-underline-offset: 3px; }
+    .tts-btn:hover:not(.is-playing) { background: var(--fill); border-color: var(--line-strong); }
+    .tts-ctl:hover { background: rgba(255, 255, 255, 0.20); }
+    .tts-ctl-pause:hover { background: #0D9488; }
   }
 
   /* ---------- Responsive ---------- */
@@ -1149,6 +1275,7 @@
 
     <div class="sec-head">
       <h2>실시간 채용 보드</h2>
+      <button type="button" class="tts-btn tts-summary-btn" id="ttsJobsBtn" data-tts-key="jobs-summary" aria-pressed="false"><span class="tts-ico" aria-hidden="true">🔊</span><span>접수 중 공고 듣기</span></button>
     </div>
     <p class="lead">서울·수도권의 주차관리 및 부정주차단속, 불법주정차단속, 불법노점상 및 무단적치물단속, 무단투기단속 공고를 한 곳에 모았습니다. 오늘 날짜 기준으로 접수 상태와 D-Day가 자동 계산됩니다.</p>
 
@@ -2291,6 +2418,23 @@
   </div>
 </footer>
 
+<!-- 🔊 하단 고정 미니 오디오 바 (음성 읽어주기 재생 중 표시) -->
+<div id="ttsBar" role="region" aria-label="음성 읽어주기 재생 바" hidden>
+  <div class="wrap tts-inner">
+    <div class="tts-now">
+      <span class="tts-now-badge" aria-hidden="true">🔊</span>
+      <span class="tts-now-label">읽는 중</span>
+      <span class="tts-now-title" id="ttsTitle">—</span>
+    </div>
+    <div class="tts-ctrls">
+      <button type="button" class="tts-ctl tts-ctl-pause" id="ttsPause" aria-label="일시정지">⏸ 일시정지</button>
+      <button type="button" class="tts-ctl tts-ctl-speed" id="ttsSpeed" aria-label="재생 속도 1.0배">1.0x</button>
+      <button type="button" class="tts-ctl tts-ctl-stop" id="ttsStop" aria-label="정지">⏹ 정지</button>
+    </div>
+  </div>
+</div>
+<div id="ttsToast" role="status" aria-live="polite" hidden></div>
+
 <script>
 /* ============================================================
    공고 데이터 — 매일 10:00·17:00 업데이트할 때 아래 세 곳만 수정하세요.
@@ -2701,7 +2845,12 @@ function cardHTML(job, st) {
 
   return (
     '<article class="job" data-id="' + esc(job.id) + '">' +
-      '<div class="job-head">' + badgeHTML(st) + '<span class="orgtype">' + esc(ORG_TYPE_LABEL[job.orgType] || "") + "</span></div>" +
+      '<div class="job-head">' + badgeHTML(st) +
+        '<div class="job-head-right">' +
+          '<span class="orgtype">' + esc(ORG_TYPE_LABEL[job.orgType] || "") + "</span>" +
+          '<button type="button" class="tts-btn sm" data-tts-key="job:' + esc(job.id) + '" aria-pressed="false" aria-label="' + esc(job.org + " " + job.title) + ' 듣기"><span class="tts-ico" aria-hidden="true">🔊</span><span>듣기</span></button>' +
+        "</div>" +
+      "</div>" +
       '<p class="job-org">' + esc(job.org) + (job.dept ? '<span class="job-dept">' + esc(job.dept) + "</span>" : "") + "</p>" +
       '<h3 class="job-title">' + esc(job.title) + "</h3>" +
       '<div class="job-tags">' + tags + "</div>" +
@@ -2798,6 +2947,7 @@ function renderBoard() {
   resultCountEl.innerHTML = filtered
     ? "전체 " + all.length + '건 중 <strong>' + list.length + "</strong>건"
     : "전체 <strong>" + all.length + "</strong>건";
+  if (typeof TTS !== "undefined" && TTS.refresh) TTS.refresh();
 }
 
 chipsEl.addEventListener("click", function (e) {
@@ -2988,10 +3138,690 @@ const VISIT_KEY = "pageviews";
     .catch(function () {});
 })();
 
+/* ============================================================
+   🔊 음성 읽어주기 (Web Speech API · ko-KR · 문장/줄 단위 큐 재생)
+   - 긴 글을 한 번에 넘기면 안드로이드 크롬에서 중간에 끊기는 경우가 있어
+     문장/줄 단위로 큐(queue)에 넣고, 한 문장이 끝나면(onend) 다음 문장을 이어 읽습니다.
+   - 정지 시 speechSynthesis.cancel() + 큐 초기화.
+   - speechSynthesis가 없는 앱 웹뷰에서는 누를 때 하단 안내 메시지를 띄웁니다.
+   ============================================================ */
+const TTS = (function () {
+  const hasSpeech = typeof window !== "undefined" && "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined";
+  const synth = hasSpeech ? window.speechSynthesis : null;
+  const SPEEDS = [1.0, 1.2, 0.9];
+  const UNSUPPORTED_MSG = "이 앱 화면에서는 음성 재생이 제한될 수 있어요. 크롬·인터넷 브라우저로 열면 바로 들으실 수 있습니다.";
+  const MAX_CHUNK = 140;
+
+  let queue = [];
+  let idx = 0;
+  let titleText = "";
+  let speedIdx = 0;
+  let active = false;
+  let paused = false;
+  let pendingNext = false;
+  let needsRestart = false;
+  let sessionId = 0;
+  let activeKey = null;
+  let koVoice = null;
+  let toastTimer = null;
+
+  const providers = {};
+  const barEl = document.getElementById("ttsBar");
+  const titleEl = document.getElementById("ttsTitle");
+  const pauseBtn = document.getElementById("ttsPause");
+  const speedBtn = document.getElementById("ttsSpeed");
+  const stopBtn = document.getElementById("ttsStop");
+  const toastEl = document.getElementById("ttsToast");
+
+  /* ---------- 안내 토스트 ---------- */
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.toggle("is-above-bar", !!active);
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.hidden = true; }, 4800);
+  }
+
+  /* ---------- 한국어 음성 선택 ---------- */
+  function pickVoice() {
+    if (!synth || !synth.getVoices) return null;
+    let voices = [];
+    try { voices = synth.getVoices() || []; } catch (e) { voices = []; }
+    if (!voices.length) return null;
+    let v = null;
+    for (let i = 0; i < voices.length; i++) {
+      if (/^ko/i.test(voices[i].lang || "") && voices[i].localService) { v = voices[i]; break; }
+    }
+    if (!v) {
+      for (let i = 0; i < voices.length; i++) {
+        if (/^ko/i.test(voices[i].lang || "")) { v = voices[i]; break; }
+      }
+    }
+    return v;
+  }
+  if (hasSpeech) {
+    koVoice = pickVoice();
+    try {
+      if (typeof synth.addEventListener === "function") synth.addEventListener("voiceschanged", function () { koVoice = pickVoice(); });
+      else synth.onvoiceschanged = function () { koVoice = pickVoice(); };
+    } catch (e) {}
+  }
+
+  /* ---------- 문장/줄 단위 분할 ---------- */
+  function splitLineBySentence(line) {
+    const out = [];
+    let start = 0;
+    const len = line.length;
+    for (let i = 0; i < len; i++) {
+      const ch = line.charAt(i);
+      if (ch === "." || ch === "?" || ch === "!" || ch === "。" || ch === "？" || ch === "！") {
+        let j = i;
+        while (j + 1 < len && /[.!?。！？]/.test(line.charAt(j + 1))) j++;
+        const next = line.charAt(j + 1);
+        const after = line.charAt(j + 2);
+        if (next === "" || (/\s/.test(next) && !/[0-9]/.test(after))) {
+          const seg = line.slice(start, j + 1).trim();
+          if (seg) out.push(seg);
+          start = j + 1;
+          i = j;
+        }
+      }
+    }
+    const tail = line.slice(start).trim();
+    if (tail) out.push(tail);
+    return out;
+  }
+
+  function splitSentences(raw) {
+    const result = [];
+    const blocks = String(raw || "").replace(/\r/g, "").split(/\n+/);
+    blocks.forEach(function (block) {
+      const line = block.replace(/[ \t]+/g, " ").trim();
+      if (!line) return;
+      splitLineBySentence(line).forEach(function (part) {
+        let s = part.trim();
+        while (s.length > MAX_CHUNK) {
+          let cut = -1;
+          for (let i = Math.min(s.length - 1, MAX_CHUNK); i >= 40; i--) {
+            const c = s.charAt(i);
+            if (c === " " || c === "," || c === "·" || c === "—" || c === "/" || c === ")") { cut = i + 1; break; }
+          }
+          if (cut <= 0) cut = MAX_CHUNK;
+          const head = s.slice(0, cut).trim();
+          if (head) result.push(head);
+          s = s.slice(cut).trim();
+        }
+        if (s) result.push(s);
+      });
+    });
+    return result;
+  }
+
+  /* ---------- 읽기 좋게 숫자·기호 정리 ---------- */
+  function cleanForSpeech(s) {
+    return String(s == null ? "" : s)
+      .replace(/(\d{1,2})\/(\d{1,2})/g, "$1월 $2일")
+      .replace(/\(([일월화수목금토])\)/g, " $1요일")
+      .replace(/(\d{1,2}):(\d{2})/g, function (m, h, mi) { return Number(mi) === 0 ? h + "시" : h + "시 " + Number(mi) + "분"; })
+      .replace(/(\d{2,4})-(\d{3,4})-(\d{4})/g, "$1 $2 $3")
+      .replace(/~/g, "부터 ")
+      .replace(/[ \t]+/g, " ")
+      .replace(/[ ]*\n[ ]*/g, "\n")
+      .trim();
+  }
+
+  function statusSpeech(st) {
+    if (st.key === "urgent") return st.d <= 0 ? "오늘 마감" : "마감 임박, " + st.d + "일 남음";
+    if (st.key === "open") return "접수 중, " + st.d + "일 남음";
+    if (st.key === "upcoming") return st.d <= 0 ? "오늘 접수 시작" : "접수 예정, " + st.d + "일 후 시작";
+    return "접수 마감";
+  }
+
+  /* ---------- 공고 낭독문 (JOBS 데이터 기반) ---------- */
+  function jobSummarySpeech(job, st) {
+    const parts = [];
+    parts.push(job.org + (job.dept ? " " + job.dept : "") + ", " + job.title + ".");
+    parts.push(statusSpeech(st) + ".");
+    parts.push("접수 기간 " + job.applyText + ".");
+    if (job.pay) parts.push("보수 " + job.pay + ".");
+    if (job.location) parts.push("근무지 " + job.location + ".");
+    if (job.notes && job.notes.length) parts.push("주요 조건. " + job.notes.join(". ") + ".");
+    return cleanForSpeech(parts.join("\n"));
+  }
+
+  function jobCardSpeech(job, st) {
+    const lines = [];
+    lines.push(job.org + (job.dept ? " " + job.dept : "") + ".");
+    lines.push(job.title + ".");
+    lines.push("상태: " + statusSpeech(st) + ".");
+    lines.push("분야: " + (CATEGORY_LABEL[job.category] || "") + ". 고용 형태: " + job.employment + ". 모집 인원: " + job.headcount + ".");
+    lines.push("접수 기간: " + job.applyText + ".");
+    if (job.pay) lines.push("보수: " + job.pay + ".");
+    if (job.location) lines.push("근무지: " + job.location + ".");
+    if (job.notes && job.notes.length) lines.push("주요 내용: " + job.notes.join(". ") + ".");
+    (job.detail || []).forEach(function (p) { lines.push(p[0] + ": " + p[1] + "."); });
+    return cleanForSpeech(lines.join("\n"));
+  }
+
+  function sortLikeBoard(list) {
+    list.sort(function (a, b) {
+      if (RANK[a.st.key] !== RANK[b.st.key]) return RANK[a.st.key] - RANK[b.st.key];
+      if (a.st.key === "upcoming") return new Date(a.job.startAt) - new Date(b.job.startAt);
+      return new Date(a.job.endAt) - new Date(b.job.endAt);
+    });
+    return list;
+  }
+
+  function jobsSummarySpeech() {
+    const now = Date.now();
+    const all = activeEntries(now);
+    const q = state.q.trim().toLowerCase();
+    const isFiltered = state.filter !== "all" || state.org !== "all" || q.length > 0;
+    let list = all.filter(function (x) { return matchesFilter(x, q); });
+    list = sortLikeBoard(list);
+    let onlyOpen = false;
+    if (!isFiltered) {
+      list = list.filter(function (x) { return x.st.key === "open" || x.st.key === "urgent"; });
+      onlyOpen = true;
+    }
+    if (!list.length) return { text: "", label: onlyOpen ? "접수 중 공고" : "공고 요약" };
+    const lines = [];
+    lines.push("서울 주차·현장단속 공기업 취업 가이드, " + (onlyOpen ? "지금 접수 중이거나 마감 임박인 공고 " : "선택한 조건에 맞는 공고 ") + list.length + "건을 알려 드립니다.");
+    list.forEach(function (x, i) {
+      lines.push((i + 1) + "번 공고. " + jobSummarySpeech(x.job, x.st));
+    });
+    return {
+      text: lines.join("\n"),
+      label: onlyOpen ? "접수 중 공고 " + list.length + "건" : "선택한 조건 공고 " + list.length + "건"
+    };
+  }
+
+  function checklistSpeech() {
+    const done = checklistEl.querySelectorAll("input[type=checkbox]:checked").length;
+    const lines = ["지원 준비물 체크리스트입니다. 모두 " + CHECK_ITEMS.length + "개 항목 중 " + done + "개를 체크하셨습니다."];
+    CHECK_ITEMS.forEach(function (it, i) {
+      const checked = lsGet(CHECK_PREFIX + it.id) === "1";
+      lines.push((i + 1) + ". " + it.t + (checked ? ", 확인 완료" : "") + ". " + it.d + ".");
+    });
+    lines.push("체크한 항목은 이 기기의 브라우저 저장소에만 남고 다른 기기와는 공유되지 않습니다.");
+    return lines.join("\n");
+  }
+
+  /* ---------- DOM 본문 → 깔끔한 낭독문 ---------- */
+  function ttsFromDOM(root) {
+    if (!root) return "";
+    const lines = [];
+    function add(text) {
+      const t = String(text || "").replace(/\s+/g, " ").trim();
+      if (t) lines.push(t);
+    }
+    function isSkipped(el) {
+      if (!el || !el.tagName) return false;
+      const tag = el.tagName.toLowerCase();
+      if (tag === "svg" || tag === "script" || tag === "style" || tag === "button" || tag === "noscript") return true;
+      if (el.classList && (el.classList.contains("tts-btn") || el.classList.contains("no-tts"))) return true;
+      return false;
+    }
+    function inlineText(node) {
+      if (node.nodeType === 3) return node.nodeValue || "";
+      if (node.nodeType !== 1) return "";
+      if (isSkipped(node)) return "";
+      let s = "";
+      node.childNodes.forEach(function (c) { s += inlineText(c); });
+      return s;
+    }
+    const BLOCKS = { P: 1, DIV: 1, SECTION: 1, ARTICLE: 1, HEADER: 1, FOOTER: 1, UL: 1, OL: 1, DL: 1, H1: 1, H2: 1, H3: 1, H4: 1, H5: 1, H6: 1, DETAILS: 1, SUMMARY: 1, TABLE: 1, BLOCKQUOTE: 1 };
+    function isBlockEl(el) {
+      if (!el || !el.tagName) return false;
+      if (BLOCKS[el.tagName]) return true;
+      return !!(el.classList && (el.classList.contains("label") || el.classList.contains("glabel")));
+    }
+    function handleTable(table) {
+      const heads = [];
+      Array.prototype.forEach.call(table.querySelectorAll("thead th"), function (th) {
+        heads.push(inlineText(th).replace(/\s+/g, " ").trim());
+      });
+      Array.prototype.forEach.call(table.querySelectorAll("tbody tr"), function (tr) {
+        const cells = Array.prototype.map.call(tr.children, function (td) {
+          return inlineText(td).replace(/\s+/g, " ").trim();
+        });
+        if (!cells.length) return;
+        if (heads.length > 1) {
+          const parts = [cells[0]];
+          for (let i = 1; i < cells.length; i++) parts.push((heads[i] || "") + " " + cells[i]);
+          add(parts.join(". ") + ".");
+        } else {
+          add(cells.join(". ") + ".");
+        }
+      });
+    }
+    function handle(el) {
+      if (!el || el.nodeType !== 1 || isSkipped(el)) return;
+      const tag = el.tagName;
+      if (tag === "TABLE") { handleTable(el); return; }
+      if (tag === "UL" || tag === "OL") {
+        const items = Array.prototype.filter.call(el.children, function (c) { return c.tagName === "LI"; });
+        items.forEach(function (li, i) {
+          const txt = liSpeech(li);
+          if (txt) add((tag === "OL" ? (i + 1) + ". " : "") + txt);
+        });
+        return;
+      }
+      if (el.classList && (el.classList.contains("fact") || el.classList.contains("ot-row"))) {
+        const dt = el.querySelector("dt");
+        const dd = el.querySelector("dd");
+        if (dt && dd) { add(inlineText(dt) + ": " + inlineText(dd)); return; }
+      }
+      if (el.classList && el.classList.contains("ncs-item")) {
+        const b = el.querySelector("b");
+        const sp = el.querySelector("span");
+        if (b && sp) { add(inlineText(b) + ". " + inlineText(sp)); return; }
+        if (b) { add(inlineText(el)); return; }
+      }
+      if (el.classList && el.classList.contains("mrow")) {
+        const mk = el.querySelector(".mk");
+        const mv = el.querySelector(".mv");
+        if (mk && mv) { add(inlineText(mk) + ": " + inlineText(mv)); return; }
+      }
+      if (tag === "SUMMARY" || tag === "P" || /^H[1-6]$/.test(tag)) {
+        add(inlineText(el));
+        return;
+      }
+      if (tag === "DT" || tag === "DD") {
+        add(inlineText(el));
+        return;
+      }
+      let buf = "";
+      el.childNodes.forEach(function (c) {
+        if (c.nodeType === 3) { buf += c.nodeValue; return; }
+        if (c.nodeType !== 1) return;
+        if (isSkipped(c)) return;
+        if (c.tagName === "BR") { buf += " "; return; }
+        if (isBlockEl(c)) {
+          if (buf.trim()) { add(buf); buf = ""; }
+          handle(c);
+        } else {
+          buf += " " + inlineText(c) + " ";
+        }
+      });
+      if (buf.trim()) add(buf);
+    }
+    function liSpeech(li) {
+      let hasBlock = false;
+      li.childNodes.forEach(function (c) {
+        if (c.nodeType === 1 && c.tagName !== "BR" && isBlockEl(c)) hasBlock = true;
+      });
+      if (!hasBlock) return inlineText(li).replace(/\s+/g, " ").trim();
+      const before = lines.length;
+      handle(li);
+      return lines.splice(before).join(" ");
+    }
+    handle(root);
+    return lines.join("\n");
+  }
+
+  /* ---------- 버튼 만들기·섹션 등록 ---------- */
+  function makeTtsBtn(key, label, extraClass) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "tts-btn sm" + (extraClass ? " " + extraClass : "");
+    b.setAttribute("data-tts-key", key);
+    b.setAttribute("aria-pressed", "false");
+    const ico = document.createElement("span");
+    ico.className = "tts-ico";
+    ico.setAttribute("aria-hidden", "true");
+    ico.textContent = "🔊";
+    const tx = document.createElement("span");
+    tx.textContent = label || "듣기";
+    b.appendChild(ico);
+    b.appendChild(tx);
+    return b;
+  }
+
+  function bindSection(key, title, headEl, rootEl, opts) {
+    if (!headEl || !rootEl) return null;
+    const prefix = opts && opts.prefix ? String(opts.prefix) : "";
+    const isFaq = !!(opts && opts.faq);
+    const btn = makeTtsBtn(key, "듣기");
+    btn.setAttribute("aria-label", title + " 듣기");
+    headEl.appendChild(btn);
+    providers[key] = function () {
+      let t = ttsFromDOM(rootEl);
+      if (isFaq) t = t.replace(/Q\.\s*/g, "질문. ");
+      if (prefix) t = prefix + "\n" + t;
+      return { text: t, label: title };
+    };
+    return providers[key];
+  }
+
+  /* ---------- 재생 엔진 (문장 단위 큐) ---------- */
+  function updateBar() {
+    if (barEl) barEl.hidden = !active;
+    document.body.classList.toggle("tts-open", active);
+    if (titleEl) titleEl.textContent = active ? titleText : "";
+    if (pauseBtn) {
+      pauseBtn.textContent = paused ? "▶ 계속" : "⏸ 일시정지";
+      pauseBtn.setAttribute("aria-label", paused ? "계속 재생" : "일시정지");
+      pauseBtn.classList.toggle("is-paused", paused);
+    }
+    if (speedBtn) {
+      speedBtn.textContent = SPEEDS[speedIdx].toFixed(1) + "x";
+      speedBtn.setAttribute("aria-label", "재생 속도 " + SPEEDS[speedIdx].toFixed(1) + "배");
+    }
+    markActive();
+  }
+
+  function markActive() {
+    const btns = document.querySelectorAll("[data-tts-key]");
+    Array.prototype.forEach.call(btns, function (b) {
+      const on = active && b.getAttribute("data-tts-key") === activeKey;
+      b.classList.toggle("is-playing", on);
+      if (b.hasAttribute("aria-pressed")) b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function speakAt(i) {
+    if (!active) return;
+    if (i >= queue.length) { finish(); return; }
+    idx = i;
+    const myId = ++sessionId;
+    let u;
+    try { u = new SpeechSynthesisUtterance(queue[idx]); } catch (e) { finish(); return; }
+    u.lang = "ko-KR";
+    u.rate = SPEEDS[speedIdx];
+    u.pitch = 1;
+    u.volume = 1;
+    if (!koVoice) koVoice = pickVoice();
+    if (koVoice) { try { u.voice = koVoice; } catch (e) {} }
+    u.onend = function () {
+      if (myId !== sessionId || !active) return;
+      if (paused) { pendingNext = true; return; }
+      const myNext = myId + 1;
+      pendingNext = false;
+      setTimeout(function () {
+        if (sessionId !== myNext || !active) return;
+        if (paused) { pendingNext = true; return; }
+        speakAt(idx + 1);
+      }, 70);
+    };
+    u.onerror = function (ev) {
+      if (myId !== sessionId || !active) return;
+      const err = ev && ev.error ? ev.error : "";
+      if (err === "interrupted" || err === "canceled") return;
+      speakAt(idx + 1);
+    };
+    try { synth.speak(u); } catch (e) { finish(); }
+  }
+
+  function start(text, label, key) {
+    if (!hasSpeech) { showToast(UNSUPPORTED_MSG); return; }
+    const chunks = splitSentences(text);
+    if (!chunks.length) { showToast("읽어 드릴 내용이 없습니다."); return; }
+    sessionId++;
+    try { synth.cancel(); } catch (e) {}
+    queue = chunks;
+    idx = 0;
+    titleText = label || "읽어주기";
+    active = true;
+    paused = false;
+    pendingNext = false;
+    needsRestart = false;
+    activeKey = key || null;
+    updateBar();
+    setTimeout(function () {
+      if (!active) return;
+      try { if (synth.paused) synth.resume(); } catch (e) {}
+      speakAt(0);
+    }, 60);
+  }
+
+  function pause() {
+    if (!active || paused) return;
+    paused = true;
+    try { synth.pause(); } catch (e) {}
+    updateBar();
+  }
+
+  function resume() {
+    if (!active || !paused) return;
+    paused = false;
+    if (pendingNext) {
+      pendingNext = false;
+      updateBar();
+      speakAt(idx + 1);
+      return;
+    }
+    if (needsRestart) {
+      needsRestart = false;
+      updateBar();
+      restartCurrent();
+      return;
+    }
+    try { synth.resume(); } catch (e) {}
+    updateBar();
+    setTimeout(function () {
+      if (!active || paused) return;
+      if (!synth.speaking && !synth.pending) speakAt(idx);
+    }, 320);
+  }
+
+  function restartCurrent() {
+    sessionId++;
+    try { synth.cancel(); } catch (e) {}
+    setTimeout(function () {
+      if (!active) return;
+      if (paused) { needsRestart = true; return; }
+      speakAt(idx);
+    }, 90);
+  }
+
+  function cycleSpeed() {
+    speedIdx = (speedIdx + 1) % SPEEDS.length;
+    if (active) {
+      if (paused) needsRestart = true;
+      else restartCurrent();
+    }
+    updateBar();
+  }
+
+  function finish() {
+    active = false;
+    paused = false;
+    pendingNext = false;
+    needsRestart = false;
+    queue = [];
+    idx = 0;
+    activeKey = null;
+    updateBar();
+  }
+
+  function stop() {
+    sessionId++;
+    try { if (synth) synth.cancel(); } catch (e) {}
+    finish();
+  }
+
+  function toggle(key, text, label) {
+    if (!hasSpeech) { showToast(UNSUPPORTED_MSG); return; }
+    if (active && activeKey === key) {
+      if (paused) resume(); else pause();
+      return;
+    }
+    start(text, label, key);
+  }
+
+  /* ---------- 버튼·섹션 연결 ---------- */
+  function initTTS() {
+    providers["jobs-summary"] = jobsSummarySpeech;
+
+    JOBS.forEach(function (job) {
+      providers["job:" + job.id] = function () {
+        const st = getStatus(job, Date.now());
+        return { text: jobCardSpeech(job, st), label: job.org + " · " + job.title };
+      };
+    });
+
+    providers["checklist"] = function () {
+      return { text: checklistSpeech(), label: "지원 준비물 체크리스트 " + CHECK_ITEMS.length + "항목" };
+    };
+    const clPanel = document.getElementById("panel-checklist");
+    const clHead = clPanel ? clPanel.querySelector(".sec-head") : null;
+    if (clHead) clHead.appendChild(makeTtsBtn("checklist", "듣기"));
+
+    /* 취업 로드맵 */
+    const rm = document.getElementById("panel-roadmap");
+    if (rm) {
+      const blocks = Array.prototype.filter.call(rm.children, function (el) { return el.classList.contains("block"); });
+      if (blocks[0]) bindSection("sec-roadmap-types", "기관 유형 한눈에 보기", blocks[0].querySelector(".block-head h3"), blocks[0]);
+      if (blocks[1]) bindSection("sec-roadmap-portals", "필수 채용 포털 바로가기", blocks[1].querySelector(".block-head h3"), blocks[1]);
+      if (blocks[2]) bindSection("sec-roadmap-require", "자격 요건 체크 포인트", blocks[2].querySelector(".block-head h3"), blocks[2]);
+    }
+
+    /* 서류·면접 가이드 — 1. 서류 */
+    const docs = document.getElementById("guide-docs");
+    if (docs) {
+      bindSection("sec-guide-docs", "서류 작성 실전 가이드", docs.querySelector(":scope > .block-head:not(.sub) h3"), docs);
+      const subHeads = Array.prototype.filter.call(docs.children, function (el) {
+        return el.classList.contains("block-head") && el.classList.contains("sub");
+      });
+      subHeads.forEach(function (bh, i) {
+        const h3 = bh.querySelector("h3");
+        const next = bh.nextElementSibling;
+        if (!h3 || !next) return;
+        const head = h3.textContent.replace(/\s+/g, " ").trim();
+        const pEl = bh.querySelector("p");
+        const desc = pEl ? pEl.textContent.replace(/\s+/g, " ").trim() : "";
+        bindSection("sec-guide-docs-sub-" + i, head, h3, next, { prefix: head + (desc ? ". " + desc : "") });
+      });
+      const ncsCard = docs.querySelector(":scope > .card.callout");
+      if (ncsCard) bindSection("sec-guide-ncs", "NCS 직업기초능력 핵심 4가지", ncsCard.querySelector("h4"), ncsCard);
+    }
+
+    /* 서류·면접 가이드 — 2. 현장·법규 */
+    const lawBlock = document.getElementById("guide-law");
+    if (lawBlock) {
+      const bh = lawBlock.querySelector(":scope > .block-head");
+      const fields = lawBlock.querySelector(".fields");
+      if (bh && fields) {
+        const h3 = bh.querySelector("h3");
+        const pEl = bh.querySelector("p");
+        const head = h3 ? h3.textContent.replace(/\s+/g, " ").trim() : "현장·법규 핵심 암기 노트";
+        const desc = pEl ? pEl.textContent.replace(/\s+/g, " ").trim() : "";
+        bindSection("sec-guide-law", "현장·법규 핵심 암기 노트", h3, fields, { prefix: head + (desc ? ". " + desc : "") });
+      }
+      Array.prototype.forEach.call(lawBlock.querySelectorAll(".fields > .field"), function (f, i) {
+        const h4 = f.querySelector("h4");
+        if (!h4) return;
+        const title = h4.textContent.replace(/\s+/g, " ").trim();
+        bindSection("sec-guide-field-" + i, title, h4, f);
+      });
+      Array.prototype.forEach.call(lawBlock.querySelectorAll(":scope > .card.callout"), function (c, i) {
+        const h4 = c.querySelector("h4");
+        if (!h4) return;
+        const title = h4.textContent.replace(/\s+/g, " ").trim();
+        bindSection("sec-guide-callout-" + i, title, h4, c);
+      });
+    }
+
+    /* 공통 — 현장 민원 3단계 대응 (id 없는 block) */
+    const guide = document.getElementById("panel-guide");
+    if (guide) {
+      Array.prototype.forEach.call(guide.children, function (b, i) {
+        if (!b.classList || !b.classList.contains("block") || b.id) return;
+        const bh = b.querySelector(":scope > .block-head");
+        const h3 = bh ? bh.querySelector("h3") : null;
+        if (h3) bindSection("sec-guide-common-" + i, h3.textContent.replace(/\s+/g, " ").trim(), h3, b);
+      });
+    }
+
+    /* 서류·면접 가이드 — 3. 면접 빈출 질문 11문항 */
+    const iv = document.getElementById("guide-interview");
+    if (iv) {
+      const bh = iv.querySelector(":scope > .block-head");
+      const h3 = bh ? bh.querySelector("h3") : null;
+      const list = iv.querySelector(".faq-list");
+      if (h3 && list) {
+        const head = h3.textContent.replace(/\s+/g, " ").trim();
+        const pEl = bh.querySelector("p");
+        const desc = pEl ? pEl.textContent.replace(/\s+/g, " ").trim() : "";
+        bindSection("sec-guide-interview", "면접 빈출 질문과 모범 답변 11문항", h3, list, { prefix: head + (desc ? ". " + desc : ""), faq: true });
+      }
+      Array.prototype.forEach.call(iv.querySelectorAll(".faq"), function (f, i) {
+        const sum = f.querySelector("summary");
+        const qSpan = sum ? sum.querySelector(".q") : null;
+        if (!sum || !qSpan) return;
+        const qText = qSpan.textContent.replace(/\s+/g, " ").trim().replace(/^Q\.\s*/, "");
+        const btn = makeTtsBtn("faq:" + i, "듣기", "tts-faq-btn");
+        btn.setAttribute("aria-label", "질문 " + (i + 1) + " 듣기");
+        const glyph = sum.querySelector(".glyph");
+        if (glyph) sum.insertBefore(btn, glyph); else sum.appendChild(btn);
+        providers["faq:" + i] = function () {
+          const body = f.querySelector(".faq-body");
+          const bt = body ? ttsFromDOM(body) : "";
+          const text = "질문. " + qText + "\n" + bt;
+          return {
+            text: text,
+            label: "면접 질문 " + (i + 1) + ". " + (qText.length > 26 ? qText.slice(0, 26) + "…" : qText)
+          };
+        };
+      });
+    }
+
+    /* 서류·면접 가이드 — 4. 면접 당일·도로주행 실전 팁 */
+    const day = document.getElementById("guide-day");
+    if (day) {
+      const bh = day.querySelector(":scope > .block-head");
+      const h3 = bh ? bh.querySelector("h3") : null;
+      if (h3) bindSection("sec-guide-day", "면접 당일·도로주행 실기 실전 팁", h3, day);
+    }
+
+    /* 바 컨트롤 */
+    if (pauseBtn) pauseBtn.addEventListener("click", function () {
+      if (!active) return;
+      if (paused) resume(); else pause();
+    });
+    if (speedBtn) speedBtn.addEventListener("click", cycleSpeed);
+    if (stopBtn) stopBtn.addEventListener("click", stop);
+
+    /* 문서 전체 클릭 위임 (동적으로 다시 그려지는 공고 카드 버튼 포함) */
+    document.addEventListener("click", function (e) {
+      const btn = e.target && e.target.closest ? e.target.closest("[data-tts-key]") : null;
+      if (!btn) return;
+      if (btn.closest("summary")) { e.preventDefault(); e.stopPropagation(); }
+      const key = btn.getAttribute("data-tts-key");
+      const fn = providers[key];
+      if (!fn) return;
+      let data = null;
+      try { data = fn(); } catch (err) { data = null; }
+      if (!data || !data.text) { showToast("읽어 드릴 내용이 없습니다."); return; }
+      toggle(key, data.text, data.label);
+    });
+
+    updateBar();
+  }
+
+  window.addEventListener("pagehide", function () {
+    sessionId++;
+    try { if (synth) synth.cancel(); } catch (e) {}
+  });
+
+  return {
+    init: initTTS,
+    stop: stop,
+    showToast: showToast,
+    refresh: markActive,
+    splitSentences: splitSentences,
+    _debug: function () { return { active: active, paused: paused, idx: idx, total: queue.length, sessionId: sessionId, activeKey: activeKey, speed: SPEEDS[speedIdx], hasSpeech: hasSpeech, current: queue[idx] || null, title: titleText }; }
+  };
+})();
+
 /* ---------- 시작 ---------- */
+TTS.init();
 renderNotices();
 buildChecklist();
 renderBoard();
+TTS.refresh();
 (function initTab() {
   const hash = (location.hash || "").replace("#", "");
   showTab(panelIds.indexOf(hash) !== -1 ? hash : "board", { hash: false });
