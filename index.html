@@ -77,6 +77,7 @@
     /* 필터 칩 패널 */
     --chips-bg: #EAF0F8;
     --chips-line: rgba(22, 54, 97, 0.16);
+    --chip-divider: rgba(15, 37, 68, 0.32);
     --chip-bg: #FFFFFF;
     --chip-line: rgba(22, 54, 97, 0.24);
     --chip-text: #163661;
@@ -126,6 +127,7 @@
       /* 필터 칩 패널 */
       --chips-bg: #12283F;
       --chips-line: rgba(160, 195, 235, 0.22);
+      --chip-divider: rgba(148, 179, 214, 0.38);
       --chip-bg: #17314F;
       --chip-line: rgba(160, 195, 235, 0.34);
       --chip-text: #DCEBFA;
@@ -506,7 +508,7 @@
     color: var(--quiet); line-height: 1.2; padding-left: 2px;
   }
   .chip-row { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
-  .chip-divider { height: 1px; width: 100%; background: var(--line); flex: none; }
+  .chip-divider { height: 2px; width: 100%; background: var(--chip-divider); border-radius: 999px; flex: none; margin: 2px 0; }
   .chip {
     appearance: none;
     -webkit-appearance: none;
@@ -1079,7 +1081,7 @@
     <div class="sec-head">
       <h2>실시간 채용 보드</h2>
     </div>
-    <p class="lead">서울·수도권의 주차관리·부정주차, 불법주정차 단속, 노점·적치물·불법광고물 정비, 무단투기 단속 공고를 한 곳에 모았습니다. 오늘 날짜 기준으로 접수 상태와 D-Day가 자동 계산됩니다.</p>
+    <p class="lead">서울·수도권의 주차관리 및 부정주차단속, 불법주정차단속, 불법노점상 및 무단적치물단속, 무단투기단속 공고를 한 곳에 모았습니다. 오늘 날짜 기준으로 접수 상태와 D-Day가 자동 계산됩니다.</p>
 
     <div class="controls">
       <label class="search">
@@ -1238,9 +1240,10 @@
       <div class="chip-group" role="group" aria-label="직무 분야">
         <span class="chip-label" aria-hidden="true">직무 분야</span>
         <div class="chip-row">
-          <button class="chip" data-filter="parking" aria-pressed="false">주차관리·부정주차 <span class="n" id="cnt-parking">2</span></button>
-          <button class="chip" data-filter="illegal" aria-pressed="false">불법주정차 <span class="n" id="cnt-illegal">4</span></button>
-          <button class="chip" data-filter="street" aria-pressed="false">노점·적치물·무단투기 <span class="n" id="cnt-street">5</span></button>
+          <button class="chip" data-filter="parking" aria-pressed="false">주차관리 및 부정주차단속 <span class="n" id="cnt-parking">2</span></button>
+          <button class="chip" data-filter="illegal" aria-pressed="false">불법주정차단속 <span class="n" id="cnt-illegal">4</span></button>
+          <button class="chip" data-filter="street" aria-pressed="false">불법노점상 및 무단적치물단속 <span class="n" id="cnt-street">3</span></button>
+          <button class="chip" data-filter="dumping" aria-pressed="false">무단투기단속 <span class="n" id="cnt-dumping">2</span></button>
         </div>
       </div>
     </div>
@@ -1377,7 +1380,7 @@
     <div class="sec-head">
       <h2>서류·면접 실전 가이드</h2>
     </div>
-    <p class="lead">자기소개서·직무수행계획서 작성법부터 현장 법규 암기 노트, 면접 빈출 질문 11문항과 모범 답변, 도로주행 실기 팁까지 — 주차관리·부정주차, 불법주정차, 노점·적치물 정비, 무단투기 단속 현장에서 바로 쓰는 내용만 담았습니다.</p>
+    <p class="lead">자기소개서·직무수행계획서 작성법부터 현장 법규 암기 노트, 면접 빈출 질문 11문항과 모범 답변, 도로주행 실기 팁까지 — 주차관리 및 부정주차단속, 불법주정차단속, 불법노점상 및 무단적치물단속, 무단투기단속 현장에서 바로 쓰는 내용만 담았습니다.</p>
 
     <!-- ① 서류 작성 실전 가이드 -->
     <div class="block" id="guide-docs">
@@ -2135,7 +2138,7 @@
    3) JOBS         : 공고 배열
       - startAt / endAt : 한국 시각 ISO 문자열 ("2027-01-05T09:00:00+09:00")
       - applyText       : 카드에 표시할 접수기간 문구
-      - category        : "parking"(주차관리·부정주차) | "illegal"(불법주정차) | "street"(노점·적치물·무단투기)
+      - category        : "parking"(주차관리 및 부정주차단속) | "illegal"(불법주정차단속) | "street"(불법노점상 및 무단적치물단속) | "dumping"(무단투기단속)
       - orgType         : "local"(지자체) | "public"(공사·공단)
       - detail          : [["라벨","내용"], ...] 상세 펼치기 내용
       ※ 공개 페이지이므로 개인정보(이름·연락처·응시번호·지원 결과 등)는 절대 넣지 않습니다.
@@ -2356,7 +2359,7 @@ const JOBS = [
     org: "서대문구청",
     dept: "청소행정과 청소작업팀",
     title: "2027년 기간제근로자(무단투기 단속보조)",
-    category: "street",
+    category: "dumping",
     orgType: "local",
     employment: "기간제근로자",
     headcount: "5명",
@@ -2411,7 +2414,7 @@ const JOBS = [
     org: "영등포구청",
     dept: "",
     title: "시간선택제임기제공무원 마급(무단투기 CCTV 관제요원)",
-    category: "street",
+    category: "dumping",
     orgType: "local",
     employment: "시간선택제임기제 마급",
     headcount: "1명",
@@ -2465,9 +2468,9 @@ const JOBS = [
 /* ============================================================
    이하 화면 로직 — 보통은 손대지 않아도 됩니다.
    ============================================================ */
-const CATEGORY_LABEL = { parking: "주차관리·부정주차", illegal: "불법주정차", street: "노점·적치물·무단투기" };
+const CATEGORY_LABEL = { parking: "주차관리 및 부정주차단속", illegal: "불법주정차단속", street: "불법노점상 및 무단적치물단속", dumping: "무단투기단속" };
 const ORG_TYPE_LABEL = { local: "지자체", public: "공사·공단" };
-const CATEGORY_KEYS = ["parking", "illegal", "street"];
+const CATEGORY_KEYS = ["parking", "illegal", "street", "dumping"];
 const WEEK_KO = ["일", "월", "화", "수", "목", "금", "토"];
 const KST = 9 * 60 * 60 * 1000;
 
