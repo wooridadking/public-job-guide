@@ -493,13 +493,20 @@
   .goto-note a .glyph { width: 13px; height: 13px; }
 
   .chips {
-    display: flex; flex-wrap: wrap; gap: 8px;
+    display: flex; flex-direction: column; gap: 10px;
     margin: 4px 0 16px;
     padding: 12px;
     background: var(--chips-bg);
     border: 1px solid var(--chips-line);
     border-radius: 16px;
   }
+  .chip-group { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+  .chip-label {
+    font-size: 11.5px; font-weight: 800; letter-spacing: 0.02em;
+    color: var(--quiet); line-height: 1.2; padding-left: 2px;
+  }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+  .chip-divider { height: 1px; width: 100%; background: var(--line); flex: none; }
   .chip {
     appearance: none;
     -webkit-appearance: none;
@@ -955,7 +962,9 @@
     .select select { padding: 0 30px 0 12px; font-size: 13.5px; max-width: 150px; }
     .controls .select { flex: 1 1 140px; }
     .controls .select select { width: 100%; max-width: none; }
-    .chips { padding: 10px; gap: 7px; border-radius: 14px; }
+    .chips { padding: 10px; gap: 9px; border-radius: 14px; }
+    .chip-row { gap: 7px; }
+    .chip-label { font-size: 11px; }
     .chip { padding: 0 11px 0 12px; font-size: 13px; gap: 6px; }
     .chip .n { min-width: 20px; padding: 1px 6px; }
     .card, .field, .tip, .orgtype-card, .point, .check-wrap { padding: 16px 16px 14px; }
@@ -1216,13 +1225,24 @@
       <a data-goto="https://www.jungnangimc.or.kr/board/05030100" href="https://www.jungnangimc.or.kr/board/05030100" target="_blank" rel="noopener noreferrer" hidden>여기서 열기<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
     </p>
 
-    <div class="chips" role="group" aria-label="직무·상태 필터">
-      <button class="chip" data-filter="all" aria-pressed="true">전체 <span class="n" id="cnt-all">11</span></button>
-      <button class="chip" data-filter="open" aria-pressed="false"><i class="chip-live" aria-hidden="true"></i>접수 중 <span class="n" id="cnt-open">4</span></button>
-      <button class="chip" data-filter="upcoming" aria-pressed="false">접수 예정 <span class="n" id="cnt-upcoming">7</span></button>
-      <button class="chip" data-filter="parking" aria-pressed="false">주차·부정주차 <span class="n" id="cnt-parking">2</span></button>
-      <button class="chip" data-filter="illegal" aria-pressed="false">불법주정차 <span class="n" id="cnt-illegal">4</span></button>
-      <button class="chip" data-filter="street" aria-pressed="false">노점·적치물·무단투기 <span class="n" id="cnt-street">5</span></button>
+    <div class="chips" role="group" aria-label="접수 상태·직무 분야 필터">
+      <div class="chip-group" role="group" aria-label="접수 상태">
+        <span class="chip-label" aria-hidden="true">접수 상태</span>
+        <div class="chip-row">
+          <button class="chip" data-filter="all" aria-pressed="true">전체 <span class="n" id="cnt-all">11</span></button>
+          <button class="chip" data-filter="open" aria-pressed="false"><i class="chip-live" aria-hidden="true"></i>접수 중 <span class="n" id="cnt-open">4</span></button>
+          <button class="chip" data-filter="upcoming" aria-pressed="false">접수 예정 <span class="n" id="cnt-upcoming">7</span></button>
+        </div>
+      </div>
+      <div class="chip-divider" aria-hidden="true"></div>
+      <div class="chip-group" role="group" aria-label="직무 분야">
+        <span class="chip-label" aria-hidden="true">직무 분야</span>
+        <div class="chip-row">
+          <button class="chip" data-filter="parking" aria-pressed="false">주차관리·부정주차 <span class="n" id="cnt-parking">2</span></button>
+          <button class="chip" data-filter="illegal" aria-pressed="false">불법주정차 <span class="n" id="cnt-illegal">4</span></button>
+          <button class="chip" data-filter="street" aria-pressed="false">노점·적치물·무단투기 <span class="n" id="cnt-street">5</span></button>
+        </div>
+      </div>
     </div>
 
     <div class="board-meta">
@@ -2115,7 +2135,7 @@
    3) JOBS         : 공고 배열
       - startAt / endAt : 한국 시각 ISO 문자열 ("2027-01-05T09:00:00+09:00")
       - applyText       : 카드에 표시할 접수기간 문구
-      - category        : "parking"(주차·부정주차) | "illegal"(불법주정차) | "street"(노점·적치물·무단투기)
+      - category        : "parking"(주차관리·부정주차) | "illegal"(불법주정차) | "street"(노점·적치물·무단투기)
       - orgType         : "local"(지자체) | "public"(공사·공단)
       - detail          : [["라벨","내용"], ...] 상세 펼치기 내용
       ※ 공개 페이지이므로 개인정보(이름·연락처·응시번호·지원 결과 등)는 절대 넣지 않습니다.
@@ -2445,7 +2465,7 @@ const JOBS = [
 /* ============================================================
    이하 화면 로직 — 보통은 손대지 않아도 됩니다.
    ============================================================ */
-const CATEGORY_LABEL = { parking: "주차·부정주차", illegal: "불법주정차", street: "노점·적치물·무단투기" };
+const CATEGORY_LABEL = { parking: "주차관리·부정주차", illegal: "불법주정차", street: "노점·적치물·무단투기" };
 const ORG_TYPE_LABEL = { local: "지자체", public: "공사·공단" };
 const CATEGORY_KEYS = ["parking", "illegal", "street"];
 const WEEK_KO = ["일", "월", "화", "수", "목", "금", "토"];
