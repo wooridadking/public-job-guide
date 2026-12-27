@@ -1265,7 +1265,7 @@
         </div>
       </div>
       <span class="updated" title="공고 정보를 마지막으로 확인한 날짜 · 매일 10:00·17:00 두 차례 자동 업데이트">
-        <span><svg class="glyph" aria-hidden="true"><use href="#i-refresh"></use></svg>마지막 업데이트 <strong id="updatedDate">2026-12-26</strong></span>
+        <span><svg class="glyph" aria-hidden="true"><use href="#i-refresh"></use></svg>마지막 업데이트 <strong id="updatedDate">2026-12-27 10:00</strong></span>
         <span class="updated-cycle">매일 10:00 · 17:00 업데이트</span>
       </span>
     </div>
@@ -1585,7 +1585,7 @@
 
     <div class="board-meta">
       <span id="resultCount" aria-live="polite">전체 11건</span>
-      <span>오늘 <strong id="todayText">12/26(토)</strong> 기준 · 마감 임박·접수 순</span>
+      <span>오늘 <strong id="todayText">12/27(일)</strong> 기준 · 마감 임박·접수 순</span>
     </div>
 
     <div id="jobList" class="jobs"></div>
@@ -2459,7 +2459,7 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p>공고 정보는 <strong>2026-12-26</strong> 기준 공식 공고문·채용 사이트에서 확인한 내용입니다. 접수 일정·자격·보수는 변경될 수 있으니 지원 전 반드시 <strong>공고 원문</strong>을 확인하세요.</p>
+    <p>공고 정보는 <strong>2026-12-27</strong> 기준 공식 공고문·채용 사이트에서 확인한 내용입니다. 접수 일정·자격·보수는 변경될 수 있으니 지원 전 반드시 <strong>공고 원문</strong>을 확인하세요.</p>
     <p>채용 보드와 공지는 매일 10:00 · 17:00 두 차례 새 공고와 마감 상태를 반영해 갱신됩니다. · 개인정보를 받지 않는 공개 페이지입니다.</p>
     <p class="foot-views" id="visitCount" hidden><svg class="glyph" aria-hidden="true"><use href="#i-views"></use></svg><span>누적 조회수 <strong id="visitNum">0</strong>회</span></p>
   </div>
@@ -2495,7 +2495,7 @@
       - detail          : [["라벨","내용"], ...] 상세 펼치기 내용
       ※ 공개 페이지이므로 개인정보(이름·연락처·응시번호·지원 결과 등)는 절대 넣지 않습니다.
    ============================================================ */
-const LAST_UPDATED = "2026-12-26";
+const LAST_UPDATED = "2026-12-27 10:00";
 
 /* ── 주요 공지 (NOTICES) — 매일 10:00·17:00 갱신 때 이 배열만 고치면 됩니다.
    - date  : 공지 날짜 "YYYY-MM-DD" (카드 오른쪽에 12/26 형식으로 표시·모바일에서는 숨김)
@@ -2505,16 +2505,22 @@ const LAST_UPDATED = "2026-12-26";
    ※ 공개 페이지이므로 개인정보는 절대 넣지 않습니다. ── */
 const NOTICES = [
   {
-    date: "2026-12-26",
+    date: "2026-12-27",
     badge: "마감임박",
     tone: "urgent",
-    text: "한국체육산업개발(주) 미사경정공원 주차매표 접수가 **12/27(일) 18:00** 마감됩니다."
+    text: "**오늘 12/27(일) 18:00** 한국체육산업개발(주) 미사경정공원 주차매표 접수가 마감됩니다. (이메일 69633@ksponco.or.kr · 자사 입사지원서)"
   },
   {
-    date: "2026-12-26",
+    date: "2026-12-27",
+    badge: "마감임박",
+    tone: "urgent",
+    text: "**송파구청** 2027년 주차행정 사무보조 기간제 접수가 **12/30(수) 17:00** 마감됩니다. (방문 또는 이메일 jaerin@songpa.go.kr)"
+  },
+  {
+    date: "2026-12-27",
     badge: "접수예정",
     tone: "upcoming",
-    text: "**12/28(월) 강동구청**, **12/29(화) 용산구청·노원구청** 불법주정차 단속 임기제 접수가 시작됩니다. (방문·등기 시 경력증명서·운전면허 사본 등 미리 준비하세요)"
+    text: "**내일 12/28(월) 강동구청**, **12/29(화) 용산구청·노원구청** 불법주정차 단속 임기제 접수가 시작됩니다. (방문·등기 시 경력증명서·운전면허 사본 등 미리 준비하세요)"
   }
 ];
 
