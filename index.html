@@ -1265,24 +1265,24 @@
         </div>
       </div>
       <span class="updated" title="공고 정보를 마지막으로 확인한 날짜 · 매일 10:00·17:00 두 차례 자동 업데이트">
-        <span><svg class="glyph" aria-hidden="true"><use href="#i-refresh"></use></svg>마지막 업데이트 <strong id="updatedDate">2026-12-28 17:00</strong></span>
+        <span><svg class="glyph" aria-hidden="true"><use href="#i-refresh"></use></svg>마지막 업데이트 <strong id="updatedDate">2026-12-29 10:00</strong></span>
         <span class="updated-cycle">매일 10:00 · 17:00 업데이트</span>
       </span>
     </div>
 
     <div class="stats" role="group" aria-label="채용 요약">
       <div class="stat tone-green">
-        <span class="stat-num" id="statOpen">4</span>
+        <span class="stat-num" id="statOpen">6</span>
         <span class="stat-label"><i class="dot"></i>접수 중</span>
         <span class="stat-sub">지금 접수 가능</span>
       </div>
       <div class="stat tone-red">
-        <span class="stat-num" id="statUrgent">1</span>
+        <span class="stat-num" id="statUrgent">5</span>
         <span class="stat-label"><i class="dot"></i>마감 임박</span>
         <span class="stat-sub">D-3 이하</span>
       </div>
       <div class="stat tone-blue">
-        <span class="stat-num" id="statUpcoming">7</span>
+        <span class="stat-num" id="statUpcoming">4</span>
         <span class="stat-label"><i class="dot"></i>곧 접수 시작</span>
         <span class="stat-sub">접수 예정 공고</span>
       </div>
@@ -1475,8 +1475,8 @@
         <span class="chip-label" aria-hidden="true">접수 상태</span>
         <div class="chip-row">
           <button class="chip" data-filter="all" aria-pressed="true">전체 <span class="n" id="cnt-all">11</span></button>
-          <button class="chip" data-filter="open" aria-pressed="false"><i class="chip-live" aria-hidden="true"></i>접수 중 <span class="n" id="cnt-open">4</span></button>
-          <button class="chip" data-filter="upcoming" aria-pressed="false">접수 예정 <span class="n" id="cnt-upcoming">7</span></button>
+          <button class="chip" data-filter="open" aria-pressed="false"><i class="chip-live" aria-hidden="true"></i>접수 중 <span class="n" id="cnt-open">6</span></button>
+          <button class="chip" data-filter="upcoming" aria-pressed="false">접수 예정 <span class="n" id="cnt-upcoming">4</span></button>
         </div>
       </div>
       <div class="chip-divider" aria-hidden="true"></div>
@@ -1585,7 +1585,7 @@
 
     <div class="board-meta">
       <span id="resultCount" aria-live="polite">전체 10건</span>
-      <span>오늘 <strong id="todayText">12/28(월)</strong> 기준 · 마감 임박·접수 순</span>
+      <span>오늘 <strong id="todayText">12/29(화)</strong> 기준 · 마감 임박·접수 순</span>
     </div>
 
     <div id="jobList" class="jobs"></div>
@@ -2459,7 +2459,7 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p>공고 정보는 <strong>2026-12-28</strong> 기준 공식 공고문·채용 사이트에서 확인한 내용입니다. 접수 일정·자격·보수는 변경될 수 있으니 지원 전 반드시 <strong>공고 원문</strong>을 확인하세요.</p>
+    <p>공고 정보는 <strong>2026-12-29</strong> 기준 공식 공고문·채용 사이트에서 확인한 내용입니다. 접수 일정·자격·보수는 변경될 수 있으니 지원 전 반드시 <strong>공고 원문</strong>을 확인하세요.</p>
     <p>채용 보드와 공지는 매일 10:00 · 17:00 두 차례 새 공고와 마감 상태를 반영해 갱신됩니다. · 개인정보를 받지 않는 공개 페이지입니다.</p>
     <p class="foot-views" id="visitCount" hidden><svg class="glyph" aria-hidden="true"><use href="#i-views"></use></svg><span>누적 조회수 <strong id="visitNum">0</strong>회</span></p>
   </div>
@@ -2495,7 +2495,7 @@
       - detail          : [["라벨","내용"], ...] 상세 펼치기 내용
       ※ 공개 페이지이므로 개인정보(이름·연락처·응시번호·지원 결과 등)는 절대 넣지 않습니다.
    ============================================================ */
-const LAST_UPDATED = "2026-12-28 17:00";
+const LAST_UPDATED = "2026-12-29 10:00";
 
 /* ── 주요 공지 (NOTICES) — 매일 10:00·17:00 갱신 때 이 배열만 고치면 됩니다.
    - date  : 공지 날짜 "YYYY-MM-DD" (카드 오른쪽에 12/26 형식으로 표시·모바일에서는 숨김)
@@ -2505,19 +2505,19 @@ const LAST_UPDATED = "2026-12-28 17:00";
    ※ 공개 페이지이므로 개인정보는 절대 넣지 않습니다. ── */
 const NOTICES = [
   {
-    date: "2026-12-28",
+    date: "2026-12-29",
     badge: "마감임박",
     tone: "urgent",
-    text: "**송파구청** 주차행정 사무보조(4명)는 **12/30(수) 17:00**, **강동구청** 불법주정차단속(1명)은 **12/30(수) 18:00** 접수가 마감됩니다. (송파 방문 또는 이메일 jaerin@songpa.go.kr / 강동 방문·등기)"
+    text: "**내일(12/30) 마감** — **송파구청** 주차행정 사무보조(4명) **12/30(수) 17:00**, **강동구청** 불법주정차단속(1명) **12/30(수) 18:00**. **모레(12/31) 마감** — **용산구청(4명)·노원구청(3명)** 불법주정차 단속, **계양구청** 노점·적치물 단속보조(3명) 모두 **12/31(목) 18:00**까지입니다."
   },
   {
-    date: "2026-12-28",
-    badge: "접수예정",
+    date: "2026-12-29",
+    badge: "접수중",
     tone: "info",
-    text: "**내일(12/29) 오전 9시부터 용산구청(4명)·노원구청(3명)** 불법주정차 단속 시간선택제임기제 접수가 시작되어 **12/31(목) 18:00**까지입니다. 두 곳 모두 방문 또는 등기우편 접수입니다."
+    text: "**오늘(12/29) 오전 9시부터 용산구청(4명)·노원구청(3명)** 불법주정차 단속 시간선택제임기제 접수가 시작되었습니다. **12/31(목) 18:00**까지이며 두 곳 모두 방문 또는 등기우편 접수입니다. **영등포구청** 무단투기 CCTV 관제요원(1명)도 **1/6(수)**까지 접수 중입니다."
   },
   {
-    date: "2026-12-28",
+    date: "2026-12-29",
     badge: "안내",
     tone: "upcoming",
     text: "**1월 첫 주 접수 일정** — 서초구청 불법주정차 현장단속원 1/4~1/5 · 미래한강본부 한강공원 단속전담요원 1/4~1/8 · 서대문구청 불법광고물 정비 1/4~1/8 · 서대문구청 무단투기 단속보조 1/5~1/7"
