@@ -51,6 +51,8 @@
     --navy: #163661;
     --navy-text: #1A3E6E;
     --cat-bg: #E7EEF7;
+    --cat-line: rgba(22, 54, 97, 0.16);
+    --hc-glow: rgba(13, 148, 136, 0.55);
 
     --key: #163661;
     --on-key: #FFFFFF;
@@ -101,6 +103,8 @@
       --navy: #163661;
       --navy-text: #A9CDF0;
       --cat-bg: rgba(140, 190, 240, 0.16);
+      --cat-line: rgba(160, 195, 235, 0.26);
+      --hc-glow: rgba(45, 212, 191, 0.60);
 
       --key: #E6EEF9;
       --on-key: #0B1B31;
@@ -677,7 +681,14 @@
     letter-spacing: -0.015em;
     text-wrap: balance;
   }
-  .job-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  /* 직무분야 배지(윗줄) · 고용형태(아랫줄 왼쪽) · 모집인원 배지(아랫줄 오른쪽, 깜박임) */
+  .job-tags {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px 8px;
+    margin-bottom: 12px;
+  }
   .tag {
     font-size: 12px;
     font-weight: 600;
@@ -687,7 +698,39 @@
     padding: 4px 9px;
     border-radius: 999px;
   }
-  .tag.cat { color: var(--navy-text); background: var(--cat-bg); font-weight: 700; }
+  .cat-badge {
+    grid-column: 1 / -1; grid-row: 1; justify-self: start; max-width: 100%;
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px 4px 4px;
+    border-radius: 999px;
+    background: var(--cat-bg); color: var(--navy-text);
+    border: 1px solid var(--cat-line);
+    font-size: 12.5px; font-weight: 800; line-height: 1.25;
+  }
+  .cat-badge .cat-k {
+    flex: none; padding: 3px 6px; border-radius: 999px;
+    background: var(--navy); color: #FFFFFF;
+    font-size: 10px; font-weight: 800; letter-spacing: 0.02em; line-height: 1.2;
+  }
+  .cat-badge .cat-v { min-width: 0; }
+  .job-tags .tag.emp {
+    grid-column: 1; grid-row: 2; justify-self: start;
+    background: transparent; border: 1px solid var(--line-strong);
+    color: var(--quiet); font-weight: 600; padding: 3px 9px;
+  }
+  .hc-badge {
+    grid-column: 2; grid-row: 2; justify-self: end;
+    display: inline-flex; align-items: baseline; gap: 3px;
+    padding: 4px 10px; border-radius: 999px;
+    background: var(--key); color: var(--on-key);
+    font-size: 11.5px; font-weight: 800; line-height: 1.25; white-space: nowrap;
+    animation: hc-blink 1.3s ease-in-out infinite;
+  }
+  .hc-badge b { font-size: 13.5px; font-weight: 800; letter-spacing: 0.01em; }
+  @keyframes hc-blink {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 var(--hc-glow), 0 6px 14px -8px rgba(15, 37, 68, 0.55); }
+    50% { opacity: 0.38; box-shadow: 0 0 0 6px transparent, 0 6px 14px -8px rgba(15, 37, 68, 0); }
+  }
 
   .facts { margin: 0; background: var(--fill); border-radius: 14px; padding: 9px 13px; display: grid; }
   .fact { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 8px; padding: 4px 0; font-size: 13.5px; line-height: 1.45; }
@@ -1215,6 +1258,20 @@
     .faq summary { padding: 14px 16px; font-size: 15px; }
     .faq-body { padding: 0 16px 16px; }
   }
+  /* 직무 분야 필터 칩: 좁은 화면에서는 2열 타일로 반듯하게 정렬 */
+  @media (max-width: 859px) {
+    .chip-row.cat-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .chip-row.cat-row .chip {
+      white-space: normal; text-align: left; justify-content: flex-start;
+      padding: 7px 9px 7px 12px; border-radius: 14px;
+      font-size: 12.5px; line-height: 1.3; gap: 6px;
+    }
+    .chip-row.cat-row .chip-t { flex: 1 1 auto; min-width: 0; }
+    .chip-row.cat-row .chip .n { flex: none; margin-left: auto; }
+  }
+  @media (max-width: 359px) {
+    .chip-row.cat-row { grid-template-columns: 1fr; }
+  }
   @media (min-width: 640px) {
     .portals { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .ncs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1482,11 +1539,11 @@
       <div class="chip-divider" aria-hidden="true"></div>
       <div class="chip-group" role="group" aria-label="직무 분야">
         <span class="chip-label" aria-hidden="true">직무 분야</span>
-        <div class="chip-row">
-          <button class="chip" data-filter="parking" aria-pressed="false">주차관리 및 부정주차단속 <span class="n" id="cnt-parking">1</span></button>
-          <button class="chip" data-filter="illegal" aria-pressed="false">불법주정차단속 <span class="n" id="cnt-illegal">4</span></button>
-          <button class="chip" data-filter="street" aria-pressed="false">불법노점상 및 무단적치물단속 <span class="n" id="cnt-street">3</span></button>
-          <button class="chip" data-filter="dumping" aria-pressed="false">무단투기단속 <span class="n" id="cnt-dumping">2</span></button>
+        <div class="chip-row cat-row">
+          <button class="chip" data-filter="parking" aria-pressed="false"><span class="chip-t">주차관리 및 부정주차단속</span> <span class="n" id="cnt-parking">1</span></button>
+          <button class="chip" data-filter="illegal" aria-pressed="false"><span class="chip-t">불법주정차단속</span> <span class="n" id="cnt-illegal">4</span></button>
+          <button class="chip" data-filter="street" aria-pressed="false"><span class="chip-t">불법노점상 및 무단적치물단속</span> <span class="n" id="cnt-street">3</span></button>
+          <button class="chip" data-filter="dumping" aria-pressed="false"><span class="chip-t">무단투기단속</span> <span class="n" id="cnt-dumping">2</span></button>
         </div>
       </div>
     </div>
@@ -2954,9 +3011,9 @@ function cardHTML(job, st) {
   }).join("");
 
   const tags = [
-    '<span class="tag cat">' + esc(CATEGORY_LABEL[job.category] || "") + "</span>",
-    '<span class="tag">' + esc(job.employment) + "</span>",
-    '<span class="tag">' + esc(job.headcount) + "</span>"
+    '<span class="cat-badge"><span class="cat-k">직무분야</span><span class="cat-v">' + esc(CATEGORY_LABEL[job.category] || "") + "</span></span>",
+    '<span class="tag emp">' + esc(job.employment) + "</span>",
+    '<span class="hc-badge" title="모집인원"><span class="hc-k">모집</span><b>' + esc(job.headcount) + "</b></span>"
   ].join("");
 
   const iv = job.interview;
