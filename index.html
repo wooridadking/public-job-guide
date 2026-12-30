@@ -51,6 +51,13 @@
     --navy: #163661;
     --navy-text: #1A3E6E;
     --cat-bg: #E7EEF7;
+    /* 모집기관 뱃지 · 공지 바로가기 pill */
+    --org-badge-bg: #163661;
+    --org-badge-fg: #FFFFFF;
+    --nlink-bg: #163661;
+    --nlink-fg: #FFFFFF;
+    --nlink-line: #163661;
+    --nlink-bg-hover: #0F2544;
     --cat-line: rgba(22, 54, 97, 0.16);
     --hc-glow: rgba(13, 148, 136, 0.55);
     --hc-num: #DC2626;
@@ -107,6 +114,13 @@
       --navy: #163661;
       --navy-text: #A9CDF0;
       --cat-bg: rgba(140, 190, 240, 0.16);
+      /* 모집기관 뱃지 · 공지 바로가기 pill */
+      --org-badge-bg: #2F6DB0;
+      --org-badge-fg: #FFFFFF;
+      --nlink-bg: #1E4E8C;
+      --nlink-fg: #FFFFFF;
+      --nlink-line: rgba(169, 205, 240, 0.55);
+      --nlink-bg-hover: #2A62A8;
       --cat-line: rgba(160, 195, 235, 0.26);
       --hc-glow: rgba(45, 212, 191, 0.60);
       --hc-num: #F87171;
@@ -445,6 +459,36 @@
   .notice-text { color: var(--text); font-weight: 500; }
   .notice-text strong { font-weight: 800; color: var(--navy-text); }
   .notice-date { padding-top: 2px; font-size: 12px; font-weight: 600; color: var(--faint); white-space: nowrap; }
+  /* 공지 바로가기 링크(NOTICES[].links) — 네이비 pill 버튼 */
+  .notice-links {
+    grid-column: 2 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+    min-width: 0;
+  }
+  .notice-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1.5px solid var(--nlink-line);
+    background: var(--nlink-bg);
+    color: var(--nlink-fg);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    box-shadow: 0 6px 14px -10px rgba(15, 37, 68, 0.55);
+    transition: transform 120ms ease-out, background 150ms ease-out;
+  }
+  .notice-link .glyph { width: 14px; height: 14px; }
+  .notice-link:active { transform: scale(0.97); }
   @media (prefers-color-scheme: dark) {
     .notice-head { background: linear-gradient(135deg, rgba(140, 190, 240, 0.10) 0%, rgba(45, 212, 191, 0.12) 100%); }
   }
@@ -679,8 +723,22 @@
     padding: 4px 10px;
     line-height: 1.3;
   }
-  .job-org { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.4; color: var(--navy-text); }
-  .job-dept { margin-left: 5px; font-size: 13px; font-weight: 500; color: var(--quiet); }
+  .job-org { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
+  .org-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--org-badge-bg);
+    color: var(--org-badge-fg);
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    box-shadow: 0 6px 14px -10px rgba(15, 37, 68, 0.6);
+  }
+  .job-dept { font-size: 13.5px; font-weight: 600; line-height: 1.4; color: var(--quiet); }
   .job-title {
     margin: 3px 0 10px;
     font-size: 19px;
@@ -1230,6 +1288,7 @@
     .job:hover .job-link { box-shadow: 0 8px 18px -10px rgba(15, 37, 68, 0.6); }
     .goto-open:hover { background: var(--navy-deep); }
     .goto-close:hover { background: var(--fill); color: var(--text); }
+    .notice-link:hover { background: var(--nlink-bg-hover); }
     .org-chip:hover { background: var(--fill); border-color: var(--navy); }
     .org-links > summary:hover { filter: brightness(1.03); }
     .portal:hover { border-color: var(--emerald); box-shadow: var(--shadow-lift); }
@@ -1251,6 +1310,8 @@
     .notice-item .nb { margin: 0 6px 0 0; vertical-align: baseline; }
     .notice-text { display: inline; }
     .notice-date { display: none; }
+    .notice-links { margin-top: 7px; }
+    .org-badge { font-size: 15.5px; padding: 5px 11px; }
     .stats { gap: 8px; margin-top: 18px; }
     .stat { padding: 14px 13px 12px; border-radius: 16px; }
     .stat-label { font-size: 12.5px; gap: 5px; }
@@ -2576,6 +2637,8 @@ const LAST_UPDATED = "2026-12-30 10:00";
    - badge : 뱃지 문구 (예: "업데이트" · "마감임박" · "접수예정" · "안내" · "신규")
    - tone  : "info"(네이비) | "urgent"(코랄·긴급) | "upcoming"(스틸블루) | "new"(에메랄드)
    - text  : 공지 내용 (**굵게** 로 강조 가능, HTML 태그는 문자 그대로 표시)
+   - links : (선택) 바로가기 pill 버튼 배열 [{ label: "중랑구청 합격자 발표 확인", url: "https://..." }, ...]
+             당일 서류합격자·면접합격자 발표 확인이 필요한 기관의 발표 확인 페이지를 넣습니다.
    ※ 공개 페이지이므로 개인정보는 절대 넣지 않습니다. ── */
 const NOTICES = [
   {
@@ -2588,7 +2651,10 @@ const NOTICES = [
     date: "2026-12-30",
     badge: "안내",
     tone: "info",
-    text: "**발표·전형 일정** — **중랑구청** 주차단속원(순환보직, 공고 제2026-1738호) 서류전형 합격자 발표 예정일이 **오늘(12/30)**입니다. **용산구청** 서류발표 **1/6** → 도로주행 **1/9** → 면접 **1/15** · **서초구청** 서류발표 **1/7** → 면접 **1/8** → 최종발표 **1/11** · **서대문구청** 무단투기 서류발표 **1/11** → 면접 **1/13 14:00** → 최종발표 **1/15** · **한강공원** 서류발표 **1/22** → 면접 **1/28~29** → 최종발표 **2/1**. **영등포구청** 무단투기 CCTV 관제요원(1명)은 **1/6(수)**까지 접수 중입니다."
+    text: "**발표·전형 일정** — **중랑구청** 주차단속원(순환보직, 공고 제2026-1738호) 서류전형 합격자 발표 예정일이 **오늘(12/30)**입니다. **용산구청** 서류발표 **1/6** → 도로주행 **1/9** → 면접 **1/15** · **서초구청** 서류발표 **1/7** → 면접 **1/8** → 최종발표 **1/11** · **서대문구청** 무단투기 서류발표 **1/11** → 면접 **1/13 14:00** → 최종발표 **1/15** · **한강공원** 서류발표 **1/22** → 면접 **1/28~29** → 최종발표 **2/1**. **영등포구청** 무단투기 CCTV 관제요원(1명)은 **1/6(수)**까지 접수 중입니다.",
+    links: [
+      { label: "중랑구청 서류합격자 발표 확인", url: "https://www.jungnang.go.kr/portal/bbs/list/B0000118.do?menuNo=200476" }
+    ]
   },
   {
     date: "2026-12-30",
@@ -3065,7 +3131,7 @@ function cardHTML(job, st) {
           '<button type="button" class="tts-btn sm" data-tts-key="job:' + esc(job.id) + '" aria-pressed="false" aria-label="' + esc(job.org + " " + job.title) + ' 듣기"><span class="tts-ico" aria-hidden="true">🔊</span><span>듣기</span></button>' +
         "</div>" +
       "</div>" +
-      '<p class="job-org">' + esc(job.org) + (job.dept ? '<span class="job-dept">' + esc(job.dept) + "</span>" : "") + "</p>" +
+      '<p class="job-org"><span class="org-badge">' + esc(job.org) + "</span>" + (job.dept ? '<span class="job-dept">' + esc(job.dept) + "</span>" : "") + "</p>" +
       '<h3 class="job-title">' + esc(job.title) + "</h3>" +
       '<div class="job-tags">' + tags + "</div>" +
       '<dl class="facts">' + factsHTML + "</dl>" +
@@ -3117,11 +3183,19 @@ function renderNotices() {
     const tone = NOTICE_TONES[n.tone] ? n.tone : "info";
     const date = n.date ? String(n.date).slice(5).replace("-", "/") : "";
     const body = esc(n.text || "").replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    const links = (Array.isArray(n.links) ? n.links : []).filter(function (l) { return l && l.url; });
+    const linksHTML = links.length
+      ? '<span class="notice-links">' + links.map(function (l) {
+          return '<a class="notice-link" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' +
+            esc(l.label || "바로가기") + '<svg class="glyph" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>';
+        }).join("") + "</span>"
+      : "";
     return (
       '<li class="notice-item">' +
         '<span class="nb nb-' + tone + '">' + esc(n.badge || "안내") + "</span>" +
         '<span class="notice-text">' + body + "</span>" +
         (date ? '<span class="notice-date">' + esc(date) + "</span>" : "") +
+        linksHTML +
       "</li>"
     );
   }).join("");
